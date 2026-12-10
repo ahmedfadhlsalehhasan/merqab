@@ -104,5 +104,9 @@ jobs:
           mv Merqab-Setup.exe "Merqab-Setup-$V.exe"
           mv Merqab.exe "Merqab-Portable-$V.exe"
           sha256sum *.exe *.msix > SHA256SUMS.txt
-          gh release create "v$V" *.exe *.msix SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
-            --title "مِرْقاب – MERQAB $V" --notes-file ../packaging/RELEASE_NOTES.md
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "v$V" *.exe *.msix SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "v$V" *.exe *.msix SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+              --title "مِرْقاب – MERQAB $V" --notes-file ../packaging/RELEASE_NOTES.md
+          fi
