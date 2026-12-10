@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِرْقاب – MERQAB</title>
+<style>
+:root{
+  --bg:#0a0d14;--side:#0e121b;--card:#121722;--card2:#171d2a;--hover:#1b2231;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.1);
+  --text:#eef1f7;--sub:#9aa4b8;--muted:#6b7488;
+  --a1:#4f7cff;--a2:#22d3ee;--grad:linear-gradient(120deg,#4f7cff 0%,#7c5cff 55%,#22d3ee 100%);
+  --green:#22c55e;--red:#f43f5e;--amber:#f59e0b;--sky:#38bdf8;
+  --r:18px;--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 32px -12px rgba(0,0,0,.5);
+}
+body.light{--bg:#f5f7fb;--side:#ffffff;--card:#ffffff;--card2:#f3f5fa;--hover:#f1f4fa;--line:rgba(15,23,42,.06);--line2:rgba(15,23,42,.1);--text:#0d1424;--sub:#55607a;--muted:#8a93a8;--shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -14px rgba(15,23,42,.18)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI Variable Text","Segoe UI",Tahoma,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg{flex:none}
+.app{display:flex;height:100vh}
+
+/* ── الشريط الجانبي ── */
+aside{width:232px;background:var(--side);border-inline-end:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px}
+.brand .logo{width:44px;height:44px;border-radius:12px;filter:drop-shadow(0 8px 18px rgba(37,99,235,.45))}
+.brand b{font-size:17px;display:block;font-weight:800;letter-spacing:.3px;white-space:nowrap}.brand b span{opacity:.5;font-weight:400}.brand small{color:var(--muted);font-size:11px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;cursor:pointer;color:var(--sub);border:0;background:none;width:100%;text-align:right;transition:.18s;font-weight:500}
+.nav svg{width:20px;height:20px;opacity:.85}
+.nav:hover{background:var(--hover);color:var(--text)}
+.nav.on{background:var(--card2);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
+.nav.on svg{color:var(--a1);opacity:1}
+.nav em{margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:700;background:var(--grad);color:#fff;border-radius:20px;padding:2px 8px;min-width:22px;text-align:center}
+.sep{height:1px;background:var(--line);margin:10px 10px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card2);font-size:12px;color:var(--sub)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--sub);transition:.15s}
+.iconbtn:hover{background:var(--hover);color:var(--text)}
+.iconbtn svg{width:18px;height:18px}
+.foot .iconbtn{width:30px;height:30px}
+
+/* ── المحتوى ── */
+main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.page{max-width:1180px;margin:0 auto;padding:30px 36px 60px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:800;letter-spacing:.2px}
+.head p{color:var(--muted);margin-top:4px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:14.5px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card h3 small{margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:12px}
+
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:9px 16px;cursor:pointer;transition:.18s;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 10px 24px -8px rgba(79,124,255,.7)}
+.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{border-color:transparent;background:none;color:var(--sub)}.btn.ghost:hover{background:var(--hover);color:var(--text)}
+.btn.danger{color:var(--red)}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:10px}
+.in{background:var(--card2);border:1px solid transparent;border-radius:12px;padding:10px 14px;outline:none;transition:.18s;min-width:0}
+.in:focus{border-color:var(--a1);background:var(--card);box-shadow:0 0 0 4px rgba(79,124,255,.15)}
+select.in{cursor:pointer;padding-inline-end:30px}
+textarea.in{width:100%;min-height:96px;resize:vertical;line-height:1.8}
+.search{position:relative;flex:1;min-width:220px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search .in{width:100%;padding-inline-start:42px}
+
+/* شرائح المنصات */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:30px;border:1px solid var(--line2);background:var(--card);cursor:pointer;white-space:nowrap;font-size:13px;font-weight:600;color:var(--sub);transition:.18s}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .pb{width:22px;height:22px}
+.chip .n{font-size:11px;opacity:.6;font-weight:700}
+.seg{display:inline-flex;background:var(--card2);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:9px;cursor:pointer;color:var(--sub);font-weight:600;font-size:12.5px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+
+/* أيقونة المنصة */
+.pb{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;flex:none}
+.pb svg{width:58%;height:58%}
+.pb.dk{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.av{position:relative;flex:none;width:46px;height:46px}
+.av img,.av .ph{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--card2);font-weight:800;color:#fff;font-size:17px}
+.av img{background:#fff;border:1px solid var(--line2)}
+.av .pb{position:absolute;bottom:-2px;inset-inline-end:-3px;width:19px;height:19px;border:2.5px solid var(--card)}
+.av.lg{width:58px;height:58px}.av.lg .pb{width:22px;height:22px}
+.av.sm{width:34px;height:34px}.av.sm .pb{width:15px;height:15px;border-width:2px}.av.sm .ph{font-size:13px}
+
+/* لوحة التحكم */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 30px;background:var(--grad);color:#fff;box-shadow:0 24px 50px -20px rgba(79,124,255,.6)}
+.hero:after{content:"";position:absolute;inset-inline-end:-60px;top:-80px;width:320px;height:320px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;inset-inline-end:120px;bottom:-120px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .big{font-size:54px;font-weight:800;line-height:1;margin:8px 0 4px}
+.hero .lbl{opacity:.85;font-size:13.5px}
+.hero .pills{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+.hero .pill{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:14px;padding:10px 16px;min-width:120px;cursor:pointer;transition:.18s;position:relative}
+.hero .pill:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.hero .pill:after{content:"←";position:absolute;inset-inline-end:12px;top:10px;opacity:0;transition:.18s;font-weight:700}
+.hero .pill:hover:after{opacity:.9}
+html[dir=ltr] .hero .pill:after{content:"→"}
+html[dir=ltr] .urlbox input,html[dir=ltr] .scard .us{text-align:left}
+.hero .pill b{display:block;font-size:20px}.hero .pill span{font-size:12px;opacity:.85}
+.hero .btn{position:absolute;inset-inline-end:28px;top:28px;background:rgba(255,255,255,.95);color:#1f2a55;border:0;z-index:1}
+.legend{display:flex;flex-direction:column;gap:10px;flex:1}
+.legend div{display:flex;align-items:center;gap:10px;font-size:13px}
+.legend b{margin-inline-start:auto;font-size:13px}
+.mini{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;cursor:pointer;transition:.15s}
+.mini:hover{background:var(--hover)}
+.mini .nm{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .ct{font-weight:800}
+.bar2{height:6px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;border-radius:6px}
+
+/* الخلاصة */
+.feed{display:flex;flex-direction:column;gap:12px}
+.day{position:sticky;top:0;z-index:2;display:flex;justify-content:center;padding:8px 0 4px;pointer-events:none}
+.day span{background:var(--card2);border:1px solid var(--line2);border-radius:30px;padding:5px 16px;font-size:12px;font-weight:700;color:var(--sub);backdrop-filter:blur(8px);box-shadow:var(--shadow)}
+.post{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;transition:.2s;position:relative}
+.post:hover{border-color:var(--line2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.post.unread:before{content:"";position:absolute;inset-inline-start:-1px;top:22px;width:4px;height:26px;border-radius:4px 0 0 4px;background:var(--grad)}
+.post .bd{flex:1;min-width:0}
+.post .top{display:flex;align-items:center;gap:8px;font-size:13px}
+.post .top b{font-weight:700;cursor:pointer}.post .top b:hover{color:var(--a1)}
+.post .top .u{color:var(--muted);font-size:12px}
+.post .tm{margin-inline-start:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.post h4{font-size:16px;font-weight:700;line-height:1.7;margin:6px 0 2px}
+.post h4 a:hover{color:var(--a1)}
+.post .tx{color:var(--sub);line-height:1.85;font-size:13.5px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.post .tx.open{-webkit-line-clamp:unset}
+.post .th{width:170px;height:112px;border-radius:14px;object-fit:cover;flex:none;background:var(--card2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(79,124,255,.12);color:#7c9cff}
+body.light .tag{color:#3b5bdb}
+.tag.imp{background:rgba(244,63,94,.12);color:var(--red)}
+.acts{position:absolute;inset-inline-end:12px;top:12px;display:flex;gap:2px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:3px;opacity:0;transform:translateY(-3px);transition:.18s;box-shadow:var(--shadow)}
+.post:hover .acts{opacity:1;transform:none}
+.post:hover .tm{opacity:0}
+.acts.keep{opacity:1;transform:none;background:none;border-color:transparent;box-shadow:none}
+.acts.keep button:not(.on){display:none}.post:hover .acts.keep{background:var(--card);border-color:var(--line2)}.post:hover .acts.keep button{display:inline-flex}
+.post:has(.acts.keep) .tm{margin-inline-end:36px}
+.acts button{border:0;background:none;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;border-radius:9px}
+.acts button:hover{background:var(--hover);color:var(--text)}
+.acts button svg{width:15px;height:15px}
+.acts button.on{color:var(--amber)}.acts button.on svg{fill:currentColor}
+.newbar{position:sticky;top:8px;z-index:3;margin:0 auto 12px;display:none;width:max-content;background:var(--grad);color:#fff;border-radius:30px;padding:9px 20px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px -10px rgba(79,124,255,.8)}
+
+/* المصادر */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;transition:.2s;position:relative}
+.scard:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.scard.sel{border-color:var(--a1);box-shadow:0 0 0 3px rgba(79,124,255,.2)}
+.scard .tp{display:flex;gap:12px;align-items:center}
+.scard .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .us{color:var(--muted);font-size:12px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .ck{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;cursor:pointer;opacity:0;transition:.15s;background:var(--card)}
+.scard:hover .ck,.scard.sel .ck,.selmode .scard .ck{opacity:1}
+.scard.sel .ck{background:var(--a1);border-color:var(--a1);color:#fff}
+.scard .ck svg{width:13px;height:13px}
+.scard .mt{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.scard .mt b{display:block;color:var(--text);font-size:15px}
+.scard .bt{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.active{color:var(--green)}.st.paused{color:var(--muted)}.st.updating{color:var(--sky)}.st.error{color:var(--amber)}.st.expired{color:var(--red)}
+.st.updating i{animation:pulse 1.4s infinite}
+.cat{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
+.err{font-size:12px;color:var(--amber);line-height:1.6;background:rgba(245,158,11,.08);border-radius:10px;padding:7px 10px}
+.bulk{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--text);color:var(--bg);border-radius:18px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:6px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);transition:.3s cubic-bezier(.2,.9,.3,1.2);z-index:20}
+.bulk.on{transform:translateX(-50%)}
+.bulk b{margin-inline-end:10px;font-size:13px}
+.bulk button{border:0;background:none;color:inherit;cursor:pointer;padding:8px 12px;border-radius:11px;font-weight:600;font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+.bulk button:hover{background:rgba(127,127,127,.18)}
+.bulk button svg{width:16px;height:16px}
+.bulk .dg{color:#fb7185}
+
+/* كلمات المصدر */
+.kwbox{background:var(--card2);border-radius:16px;padding:14px 16px;margin-top:14px}
+.kwbox .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.kwbox .hd svg{color:var(--a1)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:30px;background:var(--card);border:1.5px solid var(--pc);cursor:pointer;font-size:12.5px;font-weight:700;transition:.18s;user-select:none}
+.pchip .ck2{width:18px;height:18px;border-radius:50%;background:var(--pc);display:grid;place-items:center;color:#fff}
+.pchip .ck2 svg{width:11px;height:11px}
+.pchip small{color:var(--muted);font-weight:500;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip.off{border-color:var(--line2);opacity:.55;text-decoration:line-through}
+.pchip.off .ck2{background:var(--line2)}.pchip.off .ck2 svg{display:none}
+.kwbox.dis .pchips,.kwbox.dis .cw .f-inc{opacity:.4;pointer-events:none}
+.kwbox .alln{display:none;font-size:12.5px;color:var(--a1);font-weight:600;margin-top:6px}.kwbox.dis .alln{display:block}.kwbox.dis .addkw{display:inline-flex}
+.addkw{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:0;background:none;color:var(--a1);font-weight:700;cursor:pointer;padding:0;font-size:12.5px}
+.ksum{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ksum i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* الكلمات */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pcard{position:relative;overflow:hidden}
+.pcard .stripe{position:absolute;inset:0 0 auto 0;height:4px}
+.kw{display:inline-block;background:var(--card2);border-radius:20px;padding:4px 12px;margin:3px;font-size:12.5px;font-weight:600}
+.kw.x{background:rgba(244,63,94,.1);color:#fb7185}
+
+/* الإعدادات */
+.sett{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+.snav{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
+.sec{margin-bottom:18px}
+.sec h2{font-size:17px;font-weight:800;margin-bottom:4px}
+.sec>p{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.8}
+.catrow{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px}
+.catrow:hover{background:var(--hover)}
+.catrow .dot{width:14px;height:14px;border-radius:5px;flex:none}
+.catrow .nm{flex:1;font-weight:600}
+.catrow .ct{color:var(--muted);font-size:12px}
+.catrow .iconbtn{opacity:0}.catrow:hover .iconbtn{opacity:1}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches i{width:26px;height:26px;border-radius:8px;cursor:pointer;border:3px solid transparent;transition:.15s}
+.swatches i.on{border-color:var(--text);transform:scale(1.1)}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:7px}
+.switch{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+.switch:last-child{border-bottom:0}
+.switch .t{flex:1}.switch .t b{display:block;font-size:13.5px}.switch .t small{color:var(--muted);font-size:12px}
+.switch input{display:none}
+.switch .k{width:42px;height:24px;border-radius:20px;background:var(--line2);position:relative;transition:.2s;flex:none}
+.switch .k:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.switch input:checked+.k{background:var(--a1)}
+.switch input:checked+.k:after{inset-inline-start:21px}
+
+/* نوافذ */
+.modal{position:fixed;inset:0;background:rgba(4,7,14,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex;animation:in .2s}
+.modal .box{background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:26px;width:560px;max-width:100%;max-height:90vh;overflow:auto;box-shadow:0 40px 90px -20px rgba(0,0,0,.6)}
+.modal h2{font-size:19px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.modal h2 .iconbtn{margin-inline-start:auto}
+.urlbox{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:16px;padding:6px 8px 6px 14px;border:1px solid transparent;transition:.2s}
+.urlbox:focus-within{border-color:var(--a1);box-shadow:0 0 0 4px rgba(79,124,255,.15)}
+.urlbox input{flex:1;border:0;background:none;outline:none;padding:10px 0;direction:ltr;text-align:left;font-size:14.5px}
+.urlbox .pb{width:34px;height:34px;transition:.25s}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.plats div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--card2);font-size:11.5px;color:var(--sub);font-weight:600;transition:.2s}
+.plats div.hit{background:rgba(79,124,255,.14);color:var(--text);transform:scale(1.04)}
+.plats .pb{width:30px;height:30px}
+.toast{position:fixed;bottom:26px;right:50%;transform:translateX(50%);background:var(--text);color:var(--bg);padding:12px 22px;border-radius:14px;z-index:60;display:none;font-weight:600;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);animation:in .2s}
+.empty{padding:56px 20px;text-align:center;color:var(--muted);line-height:1.9}
+.empty .ill{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;background:var(--card2);display:grid;place-items:center;color:var(--a1)}
+.empty .ill svg{width:40px;height:40px}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+.muted{color:var(--muted)}.hint{color:var(--muted);font-size:12.5px;line-height:1.8}
+.sel-ck{width:18px;height:18px;accent-color:var(--a1)}
+@media(max-width:980px){aside{width:76px;padding:18px 10px}.nav span,.brand div,.foot span,.nav em{display:none}.nav{justify-content:center}.page{padding:20px}.post .th{display:none}.sett{grid-template-columns:1fr}.snav{position:static;flex-direction:row;overflow-x:auto}.snav .nav span{display:inline}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand" style="cursor:pointer" title="حول مِرْقاب" onclick="showAbout()">
+    <img class="logo" src="/logo.png" alt="">
+    <div><b class="bname">مِرْقاب <span>–</span> MERQAB</b><small data-t="الرصد الإعلامي الذكي">الرصد الإعلامي الذكي</small></div>
+  </div>
+  <button class="nav on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span data-t="الرئيسية">الرئيسية</span></button>
+  <button class="nav" data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg><span data-t="الرصد المباشر">الرصد المباشر</span><em id="unreadBadge" style="display:none"></em></button>
+  <button class="nav" data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-t="المحفوظة">المحفوظة</span></button>
+  <div class="sep"></div>
+  <button class="nav" data-v="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span data-t="المصادر">المصادر</span></button>
+  <button class="nav" data-v="profiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg><span data-t="الكلمات المفتاحية">الكلمات المفتاحية</span></button>
+  <button class="nav" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="الإعدادات">الإعدادات</span></button>
+  <div class="foot"><i class="pulse"></i><span data-t="الرصد يعمل">الرصد يعمل</span>
+    <button class="iconbtn" id="langBtn" title="Language / اللغة" style="font-weight:800;font-size:12px;margin-inline-start:auto" onclick="toggleLang()">EN</button><button class="iconbtn" id="themeBtn" data-tt="الوضع الفاتح / الداكن" title="الوضع الفاتح / الداكن" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+</aside>
+<main id="main"></main>
+</div>
+
+<div class="modal" id="mAdd"><div class="box" id="mAddBox"></div></div>
+<div class="modal" id="mBox"><div class="box" id="mBoxIn"></div></div>
+<div class="bulk" id="bulk"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ═════════ اللغة | Language ═════════ */
+const EN = {" · متوقف": " · paused", " · مع استبعاد كلمات": " · with excluded words", " أو رابط الحساب": " or the account link", " حتى ": " until ", " د": " min", " دقيقة": " minutes", " س": " h", " ساعة": " hour", " متوقف": " paused", " مصادر": " sources", " مطابقة للفلاتر": " matching filters", "12 ساعة": "12 hours", "3 ساعات": "3 hours", "30 دقيقة": "30 minutes", "6 أشهر": "6 months", "</b> مادة مرصودة": "</b> monitored items", "<button data-v=\"unread\">غير المقروء</button>": "<button data-v=\"unread\">Unread</button>", "<div class=\"hint\" style=\"padding:20px 0;text-align:center\">لا شيء اليوم بعد</div>": "<div class=\"hint\" style=\"padding:20px 0;text-align:center\">Nothing yet today</div>", "<div class=\"hint\">لا توجد تصنيفات</div>": "<div class=\"hint\">No categories</div>", "<div class=\"tags\"><span class=\"tag imp\">مهم</span></div>": "<div class=\"tags\"><span class=\"tag imp\">Important</span></div>", "<span class=\"tag imp\">مهم</span>": "<span class=\"tag imp\">Important</span>", "<span style=\"color:var(--red)\">لم يُعثر على Chrome أو Edge</span>": "<span style=\"color:var(--red)\">Chrome or Edge not found</span>", "، ولا يمكن التراجع.": ". This cannot be undone.", "آخر 30 يومًا": "Last 30 days", "آخر 7 أيام": "Last 7 days", "آخر فحص": "Last check", "أحدث المواد": "Latest items", "أحمد شلبي": "Ahmed Shalabi", "أسبوع": "A week", "أضف مصادر وكلمات مفتاحية لتبدأ": "Add sources and keywords to get started", "أضف مصادر وكلمات مفتاحية وستظهر المواد المطابقة هنا تلقائيًا": "Add sources and keywords — matching items will appear here automatically", "أمس": "Yesterday", "أمس ": "Yesterday ", "أنشئ أول ملف رصد": "Create your first watch list", "أنشئ ملف رصد لكل قضية تتابعها — تظهر المواد المطابقة تلقائيًا": "Create a watch list for every story you follow — matching items appear automatically", "أو اسم مستخدم في كل سطر بعد اختيار المنصة": "or one username per line after choosing the platform", "أي كلمة": "Any word", "أُضيف": "Added", "أُضيف التصنيف": "Category added", "أُعيد المصدر من المحذوفات": "Source restored", "إدارة": "Manage", "إضافة": "Add", "إضافة أول مصدر": "Add your first source", "إضافة مصدر": "Add source", "إظهار نافذة المتصفح أثناء الرصد": "Show the browser window while monitoring", "إعادة مطابقة الأرشيف": "Re-match archive", "إعدادات المصدر": "Source settings", "إعلانات عقارية، وظائف": "real estate ads, jobs", "إلغاء": "Cancel", "إلغاء الحفظ": "Unsave", "إنستغرام": "Instagram", "إنستغرام وتيك توك": "Instagram & TikTok", "إيقاف": "Pause", "إيقاف مؤقت": "Pause for…", "ابحث عن مصدر…": "Search sources…", "ابحث في المواد…": "Search items…", "اتركه فارغًا للاكتشاف التلقائي": "Leave empty for auto-detection", "اختر أيقونته.": "pick its icon.", "اختر المنصة لهذا الحساب أولًا": "Choose the platform for this account first", "اختر المنصة لهذا الحساب ↑": "Choose the platform for this account ↑", "استئناف": "Resume", "استخراج الأخبار من صفحة الموقع": "Extract news from the site's pages", "استعادة": "Restore", "استقبال كل ما ينشره الحساب": "Receive everything the account posts", "استقبال كل ما ينشره المصدر": "Receive everything the source posts", "استيراد قائمة مصادر": "Import a source list", "اسم المستخدم": "username", "اسم المستخدم في ": "Username on ", "اسم الملف": "Name", "اسم تصنيف جديد": "New category name", "اضغط «حفظ» على أي مادة لتجدها هنا": "Press “Save” on any item to keep it here", "اكتشاف تغذية الأخبار تلقائيًا": "Auto-discover news feeds", "الآن": "now", "الأحدث": "Newest", "الأنشط اليوم": "Most active today", "الإصدار": "Version", "الإعدادات": "Settings", "الإمارات": "UAE", "الاحتفاظ بالمواد غير المحفوظة": "Keep unsaved items for", "الاحتفاظ بمواده في الأرشيف": "Keep its items in the archive", "الاسم": "Name", "التصنيف": "Category", "التصنيفات": "Categories", "الحالة:": "Status:", "الرصد المباشر": "Live feed", "السجل": "Log", "السعودية": "Saudi Arabia", "السلة فارغة": "Trash is empty", "الصق الرابط، أو اختر المنصة واكتب": "Paste a link, or choose a platform and type the", "الصق رابط أي موقع أو صفحة فيسبوك أو حساب X أو قناة يوتيوب أو تيليجرام": "Paste any website, Facebook page, X account, YouTube or Telegram channel", "الفتح من أجهزة الشبكة المحلية": "Open from local network devices", "الكل": "All", "الكلمات (افصل بفاصلة أو سطر)": "Keywords (comma or new line)", "الكلمات المفتاحية": "Keywords", "الكلمات المفتاحية لهذا المصدر": "Keywords for this source", "اللون": "Color", "المحفوظة": "Saved", "المصادر": "Sources", "المصادر المحذوفة متوقفة، وموادها باقية في الأرشيف حتى تحذفها نهائيًا": "Deleted sources are stopped; their items stay in the archive until permanently deleted", "المصدر": "the source", "المصدر:": "Source:", "المواد": "Items", "الوضع الفاتح": "Light mode", "اليمن": "Yemen", "اليوم": "Today", "انتهيت من تسجيل الدخول": "I'm done signing in", "بانتظار أول فحص": "Waiting for first check", "بانتظار أول مادة": "Waiting for the first item", "بحاجة لانتباه": "need attention", "بحث Google News بكلماتك": "Google News search with your keywords", "بدون تصنيف": "Uncategorized", "بدون كلمات مفتاحية يستقبل مرقاب كل منشورات المصادر": "Without keywords, Merqab receives every post from your sources", "برنامج مخصص للصحفيين وغرف الأخبار والراصدين والباحثين.": "Built for journalists, newsrooms, media monitors and researchers.", "بملف مستقل عن متصفحك؛ سجّل الدخول فيه مرة واحدة وبعدها يعمل مخفيًا في الخلفية. يُفضّل حساب مخصص للرصد.": "with a profile separate from yours. Sign in once and it then works hidden in the background. A dedicated monitoring account is recommended.", "بها مشكلة": "Problems", "تثبيت في أعلى القائمة": "Pin to top", "تحديث الاسم والصورة": "Refresh name & picture", "تحديد الكل": "Select all", "تحريك لأعلى": "Move up", "تحميل المزيد": "Load more", "تسجيل الدخول": "Sign in", "تصدير": "Export", "تصدير القائمة": "Export list", "تصنيفات المصادر": "Source categories", "تعديل": "Edit", "تعديل التصنيف": "Edit category", "تعديل ملف الرصد": "Edit watch list", "تعذر الحفظ": "Could not save", "تعذر النسخ": "Could not copy", "تعذّر الاتصال": "Connection failed", "تعليم الكل كمقروء": "Mark all as read", "تعمل الطبقات المتاحة معًا في كل فحص وتُدمج نتائجها، والقراءة والمراقبة احتياط عند تعذّرها.": "Available layers run together on every check and their results are merged; page reading and monitoring are fallbacks.", "تغذية القناة — كل الفيديوهات الجديدة": "Channel feed — every new video", "تغيير الاسم يُطبَّق تلقائيًا على كل المصادر في هذا التصنيف": "Renaming applies automatically to all sources in this category", "تم": "Done", "تم الإيقاف": "Paused", "تم الاستئناف": "Resumed", "تم التعديل": "Updated", "تم الحذف النهائي": "Permanently deleted", "تم الحفظ": "Saved", "تم الحفظ — تُطبَّق الكلمات على المواد الجديدة": "Saved — keywords apply to new items", "تم النسخ": "Copied", "تم النقل": "Moved", "تم تعليم الكل كمقروء": "All marked as read", "تم — سيبدأ الرصد في الخلفية": "Done — monitoring will start in the background", "تمت الإضافة — جارٍ التعرف على المصدر…": "Added — detecting the source…", "تمت الاستعادة": "Restored", "تمت مطابقة": "Re-matched", "تنبيه صوتي": "Sound alert", "تيك توك": "TikTok", "تيليجرام": "Telegram", "تُعلَّم مواده «مهم» تلقائيًا": "Its items are marked “Important” automatically", "جارٍ إعادة المطابقة…": "Re-matching…", "جارٍ التحديث": "Updating", "جارٍ الفحص…": "Checking…", "جارٍ تحديث البيانات…": "Refreshing details…", "جارٍ فتح المتصفح…": "Opening the browser…", "جرّب تغيير الفلاتر": "Try changing the filters", "حذف": "Delete", "حذف التصنيف": "Delete category", "حذف ملف الرصد؟ لن تُحذف المواد.": "Delete this watch list? Items will not be deleted.", "حذف نهائي": "Delete permanently", "حذف ونقل": "Delete & move", "حسب المصدر": "By source", "حسب المنصة": "By platform", "حصيلة رصد اليوم": "today's monitoring", "حفظ": "Save", "حفظ الإعدادات": "Save settings", "حول": "About", "حُذف": "Deleted", "حُذف التصنيف": "Category deleted", "حُذف المصدر": "Source deleted", "حُذفت": "Deleted", "حُفظ الملف في مجلد التنزيلات": "File saved to your Downloads folder", "خصّص مرقاب حسب طريقة عملك": "Tailor Merqab to the way you work", "دائمًا": "Forever", "دقيقة": "minutes", "دورية الفحص": "Check every", "دورية الفحص الافتراضية": "Default check interval", "دولي": "International", "رابط الموقع أو الحساب — أو اسم المستخدم": "Website or account link — or a username", "رابط في آخر فحص": "links in last check", "رابط في كل سطر": "One link per line", "رصد أي نص جديد يظهر في الصفحة": "Detect any new text that appears on the page", "روابط": "Links", "روابط المقالات الجديدة من خريطة الموقع": "New article links from the site map", "ساعة": "hour", "ستظهر هنا فور رصد أول مادة": "Will appear here as soon as the first item arrives", "سجل الأحداث": "Activity log", "سجل المصدر": "Source log", "سجّل الدخول في النافذة المفتوحة ثم اضغط الزر": "Sign in in the opened window, then press the button", "سلة المحذوفات": "Trash", "سنة": "A year", "سيُحذف": "This will permanently delete", "سيُزال المصدر نهائيًا ولا يمكن استعادته.": "The source will be removed permanently.", "شهر": "A month", "شهرين": "Two months", "صباح الخير": "Good morning", "صمّم فكرته الصحفي": "Conceived by journalist", "طبقات رصد الموقع": "Website monitoring layers", "طريقة الرصد": "Monitoring method", "طريقة المطابقة": "Matching mode", "عام": "General", "عدة روابط": "Multiple", "عدن": "Aden", "عدن، العاصمة عدن، ميناء عدن،": "Aden, Aden city, Aden port,", "عرض الكل": "View all", "عرض مواد اليوم": "Show today's items", "عند رصد مواد جديدة": "When new items arrive", "عُمان": "Oman", "غير متاح في هذا الموقع": "Not available on this site", "غير مقروء": "unread", "غير مقروءة": "Unread", "فتح الأصل": "Open original", "فحص الآن": "Check now", "فشل": "failed", "فعّله إذا رفضت فيسبوك الوضع المخفي": "Enable if Facebook rejects hidden mode", "فقط — يتعرّف مرقاب على الاسم والصورة، ويستقبل كل ما ينشره الحساب. ليوتيوب يقبل رابط القناة أو أي فيديو منها، ولبحث": "only — Merqab detects the name and picture and receives everything the account posts. For YouTube use the channel link or any of its videos; for", "في الانتظار (يعمل تلقائيًا عند الحاجة)": "Idle (starts automatically when needed)", "فيسبوك": "Facebook", "فيسبوك و": "Facebook &", "فيسبوك و X": "Facebook & X", "قراءة الصفحات": "Page reading", "قراءة القناة العامة مباشرة — كل منشوراتها": "Reads the public channel directly — every post", "قطر": "Qatar", "كل": "Every", "كل الأوقات": "Any time", "كل التصنيفات": "All categories", "كل الكلمات": "All words", "كل المصادر": "All sources", "كل المنصات": "All platforms", "كل ما ينشره الحساب": "Everything the account posts", "كل ملفات الرصد": "All watch lists", "كل موادها": "all of their items", "كلمات إضافية خاصة بهذا المصدر": "Extra keywords for this source", "كلمات خاصة": "custom words", "كلمات خاصة بهذا المصدر": "Keywords for this source only", "كلمات مستبعدة": "Excluded words", "كلمات مستبعدة لهذا المصدر": "Excluded words for this source", "كلمة كاملة حرفيًا": "Exact whole word", "كلمة مفتاحية": "keywords", "لا بيانات بعد": "No data yet", "لا توجد مصادر بعد": "No sources yet", "لا توجد مصادر مطابقة": "No matching sources", "لا توجد ملفات رصد بعد": "No watch lists yet", "لا توجد ملفات رصد عامة بعد — يمكنك تحديد كلمات خاصة بهذا المصدر، أو سيُستقبل كل ما ينشره.": "No global watch lists yet — add keywords for this source, or everything it posts will be received.", "لا توجد مواد محفوظة": "No saved items", "لا مواد بعد": "No items yet", "لا نتائج": "No results", "لا يوجد": "Nothing", "لزملاء غرفة الأخبار على نفس الشبكة — يتطلب إعادة تشغيل البرنامج": "For newsroom colleagues on the same network — requires restarting the program", "مادة": "items", "مادة جديدة": "new items", "مادة مرصودة مطابقة لكلماتك": "items matching your keywords", "متصفح البرنامج — يقرأ كل منشورات الحساب": "Program browser — reads every post from the account", "متوقف": "paused", "متوقفة": "Paused", "مثال: إعلان، رعاية": "e.g. ad, sponsored", "مثال: المحافظ، السلطة المحلية": "e.g. governor, local authority", "مثال: محافظة عدن": "e.g. Aden governorate", "مجلد البيانات:": "Data folder:", "محدد": "selected", "محذوف": "Deleted", "مراقبة التغييرات": "Change monitoring", "مرقاب": "Merqab", "مساء الخير": "Good evening", "مسار المتصفح (متقدم)": "Browser path (advanced)", "مستبعد": "excluded", "مصادر": "sources", "مصدر": "sources", "مصدر ذو أولوية": "Priority source", "مصدر نشط": "active sources", "مصدر واحد": "Single", "مصدر يحتاج انتباهك": "sources need attention", "مصدر. انقلها إلى:": "sources. Move them to:", "مصر": "Egypt", "مطابقة حرفية": "Exact match", "مع تمييز الكلمات المطابقة — أوقفه لاستقبال المطابق للكلمات فقط": "Matching keywords are highlighted — turn off to receive keyword matches only", "مفعّل": "Enabled", "مقروء": "Read", "مكرر": "duplicate", "ملف رصد جديد": "New watch list", "ملفات الرصد": "Watch lists", "ملفات الرصد العامة تُطبَّق تلقائيًا — اضغط على أي ملف لاستبعاده من هذا المصدر فقط.": "Global watch lists apply automatically — tap one to exclude it for this source only.", "من أضاف أو أوقف أو حذف أي مصدر ومتى": "Who added, paused or deleted a source, and when", "منذ": "", "منصة X": "X", "منصة الرصد الإعلامي الذكي": "Smart media monitoring platform", "منطقة": "Region", "مهم": "Important", "مواقع إخبارية": "News websites", "موجود ✓": "found ✓", "موصى به": "Recommended", "نسخ": "Copy", "نشاط الرصد": "Monitoring activity", "نشط": "Active", "نشطة": "Active", "نظّم مصادرك في مجموعات (حكومية، إخبارية، شخصيات…) لتسهيل الفرز والفلترة.": "Group your sources (government, news, public figures…) for easier sorting and filtering.", "نقل إلى تصنيف": "Move to category", "نقل لتصنيف": "Move to category", "نهائيًا مع": "together with", "هديةً لجميع زملاء المهنة.": "as a gift to all colleagues in the profession.", "هذا المصدر مضاف مسبقًا": "This source already exists", "هذه المنصات لا تعرض المنشورات دون تسجيل دخول. يستخدم مرقاب متصفحًا خاصًا به": "These platforms don't show posts without signing in. Merqab uses its own browser", "وإنستغرام وتيك توك": "Instagram & TikTok", "واجهة API": "API", "واجهة بيانات الموقع (ووردبريس)": "The site's data API (WordPress)", "وضع تسجيل الدخول": "Sign-in mode", "يتجاهل مرقاب الهمزات والتشكيل والتاء المربوطة والألف المقصورة تلقائيًا.": "Merqab ignores Arabic diacritics and letter variants (hamza, taa marbuta, alef maqsura) automatically.", "يتوقف الرصد للمدة المحددة ثم يُستأنف تلقائيًا.": "Monitoring stops for the chosen time, then resumes automatically.", "يحتاج تسجيل دخول": "Needs sign-in", "يحتوي": "Contains", "يرصد الآن في الخلفية": "Monitoring in the background", "يستقبل كل المنشورات": "Receives every post", "يستقبل كل ما ينشره الحساب، وتُميَّز الكلمات المطابقة على كل منشور، وتُستبعد المنشورات التي فيها كلماتك المستبعدة أدناه.": "Receives everything the account posts, highlights matching keywords on each post, and drops posts containing your excluded words below.", "يوتيوب": "YouTube", "يوم": "A day", "يوم محدد…": "Specific day…", "يُفعَّل تلقائيًا لحسابات المنصات — أوقفه لاستقبال المطابق للكلمات فقط": "On by default for platform accounts — turn off to receive keyword matches only", "الرئيسية": "Home", "الرصد الإعلامي الذكي": "Smart media monitoring", "الرصد يعمل": "Monitoring", "الوضع الفاتح / الداكن": "Light / dark mode", "مصادر إخبارية": "News sources", "مصادر حكومية": "Government sources", "شخصيات عامة": "Public figures", "أحزاب ومكونات": "Parties & groups", "منظمات": "Organizations", "مصادر دولية": "International sources", "استقبال كل المنشورات": "Receive all posts", "تحديث بيانات المصدر": "Source details refreshed", "تعديل الإعدادات": "Settings changed", "استئناف تلقائي": "Auto-resumed", "انتهت مدة الإيقاف المجدول": "Scheduled pause ended", "حتى الاستئناف اليدوي": "until resumed manually", "أعيدت إضافته": "Re-added", "لمدة": "for", "دقيقة ": "minutes", "تعذر التعرف على المصدر:": "Could not identify the source:", "لا يمكن الوصول للموقع (تحقق من الرابط أو الإنترنت)": "Site unreachable (check the link or your internet)", "انتهت مهلة الاتصال بالموقع": "The site timed out", "رفض الموقع الاتصال": "The site refused the connection", "تعذر قراءة الصفحة:": "Could not read the page:", "يجب تسجيل الدخول — اضغط «تسجيل الدخول» في الإعدادات": "Sign-in required — press “Sign in” in Settings", "لم يُعثر على منشورات في الصفحة (تأكد من تسجيل الدخول من الإعدادات)": "No posts found on the page (check sign-in in Settings)", "احتياطي — يعمل تلقائيًا عند توقف الطبقات الأساسية": "Fallback — runs automatically if the main layers fail", "احتياطي — يعمل عند توقف الطبقات الأخرى": "Fallback — runs if the other layers fail", "تغذية غير صالحة": "Invalid feed", "خريطة موقع غير صالحة": "Invalid site map", "استجابة API غير صالحة": "Invalid API response", "تعذر الوصول للموقع": "Site unreachable", "لم يُعثر على Chrome أو Edge في الجهاز — حدّد مسار المتصفح من الإعدادات": "Chrome or Edge not found — set the browser path in Settings", "لم أتمكن من التعرف على قناة يوتيوب — استخدم رابط القناة مثل youtube.com/@اسم_القناة": "Couldn't identify the YouTube channel — use a channel link like youtube.com/@channel", "رابط تيليجرام غير صحيح": "Invalid Telegram link", "الرابط فارغ": "The link is empty", "التصنيف موجود مسبقًا": "Category already exists", "اكتب اسم التصنيف": "Enter a category name", "يوجد تصنيف بهذا الاسم": "A category with this name exists", "Google News — بحث بالكلمات المفتاحية": "Google News — keyword search", "كلمات المصدر": "Source keywords", "(منشور بدون نص)": "(post without text)", "(وسائط بدون نص)": "(media without text)", "اللغة": "Language", "التشغيل التلقائي عند تسجيل الدخول": "Start when I sign in to Windows", "ليستمر الرصد دائمًا في الخلفية": "Keeps monitoring running at all times", "حسابات المنصات": "Platform accounts", "لرصد فيسبوك وX وإنستغرام وتيك توك يلزم تسجيل الدخول مرة واحدة فقط، لأن هذه المنصات تخفي المنشورات عن غير المسجلين. لا تحتاج هذا القسم إذا كنت ترصد المواقع وتيليجرام ويوتيوب فقط.": "Monitoring Facebook, X, Instagram and TikTok needs a one-time sign-in, because these platforms hide posts from visitors. You don't need this section if you only monitor websites, Telegram and YouTube.", "متصفح الرصد": "Monitoring browser", "المدمج في البرنامج": "Built-in", "غير مثبت على الجهاز": "Not installed", "المدمج يعمل داخل مرقاب دون الحاجة لأي متصفح آخر — موصى به.": "The built-in browser runs inside Merqab with no other browser needed — recommended.", "يُستخدم المتصفح المختار بملف مستقل عن ملفك الشخصي فيه.": "The selected browser is used with a profile separate from your own.", "سجّل الدخول في النافذة المفتوحة ثم اضغط «انتهيت».": "Sign in in the opened window, then press “Done”.", "تُفتح نافذة تسجّل فيها حسابك مرة واحدة، ويُحفظ الدخول. يُفضّل حساب مخصص للرصد.": "A window opens where you sign in once; the session is saved. A dedicated monitoring account is recommended.", "يرصد الآن:": "Now monitoring:", "خيارات متقدمة": "Advanced options", "مسار المتصفح — اتركه فارغًا للاكتشاف التلقائي": "Browser path — leave empty for auto-detection", "لم يُعثر على Firefox في الجهاز": "Firefox not found on this computer", "تعذر تشغيل المتصفح المدمج (WebView2)": "Could not start the built-in browser (WebView2)", "انتهت مهلة قراءة الصفحة": "Reading the page timed out", "جارٍ فتح نافذة تسجيل الدخول…": "Opening the sign-in window…", "سجّل الدخول في": "Sign in to", "انتهيت": "Done", "فُتحت نافذة تسجيل الدخول. سجّل دخولك فيها مرة واحدة ثم أغلقها، وسيبدأ الرصد تلقائيًا. يُفضّل حساب مخصص للرصد.": "A sign-in window has opened. Sign in once, then close it — monitoring starts automatically. A dedicated monitoring account is recommended.", "يجب تسجيل الدخول — اضغط «تسجيل الدخول» على بطاقة المصدر": "Sign-in required — press “Sign in” on the source card", "تلقائي (Chrome / Edge)": "Auto (Chrome / Edge)", "المدمج (تجريبي)": "Built-in (beta)", "يعمل المتصفح المختار بملف مستقل عن ملفك الشخصي، ويبقى الدخول محفوظًا. «تلقائي» هو الخيار الموصى به.": "The selected browser uses a profile separate from yours and keeps you signed in. “Auto” is recommended.", "فُتحت نافذة تسجيل الدخول. سجّل دخولك فيها مرة واحدة ثم اضغط «انتهيت» أو أغلق النافذة، وسيبدأ الرصد تلقائيًا. يُفضّل حساب مخصص للرصد.": "A sign-in window has opened. Sign in once, then press “Done” or close the window — monitoring starts automatically. A dedicated monitoring account is recommended.", "لم يُعثر على منشورات في الصفحة — قد يلزم تسجيل الدخول": "No posts found on the page — sign-in may be required", "تقرير PDF": "PDF report", "عنوان التقرير": "Report title", "تقرير الرصد الإعلامي": "Media Monitoring Report", "اسم الجهة": "Organization", "إعداد": "Prepared by", "مثال: قناة الجنوب اليوم": "e.g. your newsroom", "اسم معدّ التقرير": "Your name", "الفترة": "Period", "فترة مخصصة": "Custom range", "حسب الفلاتر الحالية": "Current filters", "تجميع المواد": "Group items", "حسب اليوم": "By day", "حسب التصنيف": "By category", "حسب ملف الرصد": "By watch list", "بدون تجميع": "No grouping", "عدد المواد": "Items", "الترتيب": "Order", "الأحدث أولًا": "Newest first", "الأقدم أولًا": "Oldest first", "لون التقرير": "Report color", "شعار الجهة": "Organization logo", "رفع شعار": "Upload logo", "✓ شعار مرفوع": "✓ Logo uploaded", "بدون شعار — يُستخدم شعار مرقاب": "No logo — Merqab's logo is used", "إزالة": "Remove", "ملخص إحصائي ورسوم بيانية": "Statistics & charts", "عدد المواد، المنصات، أكثر المصادر نشرًا، أبرز الكلمات": "Totals, platforms, most active sources, top keywords", "نص المادة": "Item text", "صور المواد": "Item images", "روابط المواد": "Item links", "المواد المهمة فقط": "Important items only", "صفحة بالعرض": "Landscape page", "معاينة": "Preview", "حفظ PDF": "Save PDF", "معاينة التقرير": "Report preview", "رجوع للتخصيص": "Back to options", "جارٍ إنشاء التقرير…": "Creating the report…", "حُفظ التقرير في مجلد التنزيلات وفُتح": "Report saved to Downloads and opened", "لتصدير PDF يلزم وجود Chrome أو Edge على الجهاز": "PDF export needs Chrome or Edge on this computer", "انتهت مهلة تجهيز التقرير": "Preparing the report timed out", "تعذر إنشاء ملف PDF": "Could not create the PDF", "صورة غير صالحة": "Invalid image", "لم تُقرأ منشورات في هذا الفحص — ستُعاد المحاولة تلقائيًا": "No posts read in this check — will retry automatically", "(فيديو بدون وصف)": "(video without description)", "حسنًا": "OK", "من إعدادات ويندوز ← التطبيقات ← بدء التشغيل ← مِرْقاب": "In Windows Settings → Apps → Startup → Merqab", "حول مِرْقاب": "About Merqab"};
+let LANG = 'ar', LOC = 'ar-EG-u-nu-latn';
+const SEGRE = /[\u0600-\u06FF«][\u0600-\u06FF\u064B-\u065F\s«»،؛؟…—\-.:()!0-9]*[\u0600-\u06FF»)….؟!:]|[\u0600-\u06FF]/g;
+function T(s) {
+  if (LANG !== 'en' || s == null) return s;
+  s = String(s);
+  if (EN[s] !== undefined) return EN[s];
+  const k = s.trim();
+  if (k && EN[k] !== undefined) return s.replace(k, EN[k]);
+  return s.replace(SEGRE, m => { const t = m.trim(); return EN[t] !== undefined ? m.replace(t, EN[t]) : m; }).replace(/؟/g, '?').replace(/،/g, ',');
+}
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'ar'; LOC = LANG === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn';
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  document.title = 'مِرْقاب – MERQAB';
+  document.querySelectorAll('aside [data-t]').forEach(e => e.textContent = T(e.dataset.t));
+  document.querySelectorAll('aside [data-tt]').forEach(e => e.title = T(e.dataset.tt));
+  const lb = document.getElementById('langBtn'); if (lb) lb.textContent = LANG === 'en' ? 'ع' : 'EN';
+}
+
+/* ═════════ أيقونات ═════════ */
+const ICO = {
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>', check:'<path d="M20 6L9 17l-5-5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>', flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>', pause:'<path d="M9 5v14M15 5v14"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>', trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>', up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', checks:'<path d="M18 6L7 17l-5-5M22 10l-7.5 7.5L13 16"/>',
+  radar:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
+  tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>', pin:'<path d="M12 17v5M9 10.8V4h6v6.8l3 3.2H6z"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>', info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+};
+const ic = (n, s = 2) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
+
+/* المنصات */
+const PL = {
+  website:{n:'مواقع إخبارية',c:'#0ea5a4',g:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'},
+  rss:{n:'RSS',c:'#f97316',g:'<svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M3 10a11 11 0 0 1 11 11h-3a8 8 0 0 0-8-8zM3 3a18 18 0 0 1 18 18h-3A15 15 0 0 0 3 6z"/></svg>'},
+  facebook:{n:'فيسبوك',c:'#1877f2',g:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.6 2.1 15.4 2 14.2 2 11.6 2 10 3.6 10 6.4v2.1H7.2V12H10v10h4V12h2.8l.5-3.5z"/></svg>'},
+  x:{n:'منصة X',c:'#000000',g:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.3l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg>'},
+  youtube:{n:'يوتيوب',c:'#ff0033',g:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.8v10.4L17.6 12z"/></svg>'},
+  telegram:{n:'تيليجرام',c:'#229ed9',g:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.7 3.6L2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.8-1.3zM8.9 13.1l9.5-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg>'},
+  gnews:{n:'Google News',c:'#4285f4',g:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h5M7 13h10M7 16h7"/></svg>'},
+  instagram:{n:'إنستغرام',c:'#e1306c',g:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg>'},
+  tiktok:{n:'تيك توك',c:'#111111',g:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.4a6 6 0 1 1-6-6v3.2a2.9 2.9 0 1 0 2.8 2.9V3z"/></svg>'},
+};
+const pb = (p, cls = '') => { const x = PL[p] || PL.website; return `<span class="pb ${cls} ${p === 'x' || p === 'tiktok' ? 'dk' : ''}" style="background:${x.c}" title="${T(x.n)}">${x.g}</span>`; };
+const STN = {active:'نشط', paused:'متوقف', updating:'جارٍ التحديث', error:'تعذّر الاتصال', expired:'يحتاج تسجيل دخول', deleted:'محذوف'};
+
+/* ═════════ أدوات ═════════ */
+const $ = s => document.querySelector(s);
+const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = async (u, body) => { const r = await fetch(u, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); return r.json(); };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3000); };
+async function showAbout() {
+  openM('mBox', `<div style="text-align:center;padding:8px 6px 2px;position:relative">
+    <button class="iconbtn" style="position:absolute;inset-inline-end:0;top:0" onclick="closeM('mBox')">${ic('x')}</button>
+    <img src="/logo.png" width="92" height="92" style="border-radius:24px;box-shadow:0 16px 34px -12px rgba(37,99,235,.65);margin-top:6px">
+    <h2 style="margin:14px 0 2px;font-size:23px;display:block">مِرْقاب <span style="color:var(--muted);font-weight:400">–</span> MERQAB</h2>
+    <div class="hint">${T("منصة الرصد الإعلامي الذكي")} · ${T("الإصدار")} <b id="abV"></b></div>
+    <p style="margin:18px 0 0;line-height:2;font-size:14.5px">${T("برنامج مخصص للصحفيين وغرف الأخبار والراصدين والباحثين.")}</p>
+    <p style="margin:4px 0 0;line-height:2;font-size:14.5px">${T("صمّم فكرته الصحفي")} <b>${T("أحمد شلبي")}</b> ${T("هديةً لجميع زملاء المهنة.")}</p>
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn pri" onclick="closeM('mBox')">${T("حسنًا")}</button></div>
+  </div>`);
+  $('#mBoxIn').style.width = 'min(440px,94vw)';
+  try { const v = await api('/api/version'); $('#abV').textContent = v.version; } catch (e) {}
+}
+const openM = (id, html) => { if (id === 'mBox') $('#mBoxIn').style.width = ''; if (html !== undefined) $(id === 'mAdd' ? '#mAddBox' : '#mBoxIn').innerHTML = html; $('#' + id).classList.add('on'); };
+const closeM = id => $('#' + id).classList.remove('on');
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) m.classList.remove('on'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); });
+document.addEventListener('click', e => { const a = e.target.closest('a[target=_blank]'); if (a && /^https?:/.test(a.href)) { e.preventDefault(); api('/api/open', {url: a.href}); } });
+const COLORS = ['#4f7cff','#7c5cff','#22d3ee','#10b981','#f59e0b','#f43f5e','#ec4899','#a855f7','#64748b','#84cc16'];
+const nf = n => (n || 0).toLocaleString('en');
+
+function av(src, name, plat, size = '') {
+  const x = PL[plat] || PL.website;
+  const ph = `<span class="ph" style="background:linear-gradient(135deg,${x.c},${x.c}aa)">${esc((name || '?').trim().charAt(0))}</span>`;
+  const img = src ? `<img src="${esc(src)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',style:'background:${x.c}',textContent:'${esc((name || '?').trim().charAt(0)).replace(/'/g, '')}'}))">` : ph;
+  return `<span class="av ${size}">${img}${pb(plat)}</span>`;
+}
+function ago(ts) {
+  const d = new Date(ts * 1000), now = new Date(), s = (now - d) / 1000;
+  const hm = d.toLocaleTimeString(LOC, {hour:'numeric', minute:'2-digit'});
+  if (s < 60) return T('الآن');
+  if (s < 3600) return LANG === 'en' ? `${Math.floor(s / 60)} min ago` : `منذ ${Math.floor(s / 60)} دقيقة`;
+  if (d.toDateString() === now.toDateString()) return hm;
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return T('أمس ') + hm;
+  return d.toLocaleDateString(LOC, {day:'numeric', month:'short'}) + ' · ' + hm;
+}
+function dayLabel(ts) {
+  const d = new Date(ts * 1000), now = new Date();
+  if (d.toDateString() === now.toDateString()) return T('اليوم');
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return T('أمس');
+  return d.toLocaleDateString(LOC, {weekday:'long', day:'numeric', month:'long'});
+}
+const empty = (icon, title, text, btn = '') => `<div class="empty"><div class="ill">${ic(icon, 1.6)}</div><b>${title}</b>${text}${btn ? '<div style="margin-top:16px">' + btn + '</div>' : ''}</div>`;
+
+/* ═════════ الحالة والتنقل ═════════ */
+let VIEW = 'dash', SETTINGS = {}, CATS = [];
+const ST = {maxId: 0, f: {q:'', date:'', platform:'', source:'', category:'', profile:'', sort:'', unread:''}, offset: 0, lastDay: '', srcF: {status:'', platform:'', category:'', q:''}, sel: new Set()};
+document.querySelectorAll('aside .nav').forEach(b => b.onclick = () => { if (b.dataset.v === 'settings') SET_SEC = 's-cats'; go(b.dataset.v); });
+function go(v) {
+  VIEW = v; ST.sel.clear(); updBulk();
+  document.querySelectorAll('.nav').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#main').scrollTop = 0;
+  ({dash: viewDash, live: () => viewFeed(false), saved: () => viewFeed(true), sources: viewSources, profiles: viewProfiles, settings: viewSettings, trash: viewTrash, log: viewLog})[v]();
+}
+const catColor = n => (CATS.find(c => c.name === n) || {}).color || '#64748b';
+const catTag = n => n ? `<span class="cat" style="background:${catColor(n)}1f;color:${catColor(n)}">${esc(T(n))}</span>` : '';
+async function loadCats() { CATS = await api('/api/categories'); }
+
+/* ═════════ الرئيسية ═════════ */
+async function viewDash() {
+  const s = await api('/api/stats');
+  ST.maxId = Math.max(ST.maxId, s.max_id);
+  const latest = await api('/api/items?limit=5');
+  const tot = s.platforms.reduce((a, p) => a + p.c, 0);
+  const h = new Date().getHours();
+  const greet = h < 12 ? T('صباح الخير') : h < 18 ? T('مساء الخير') : T('مساء الخير');
+  $('#main').innerHTML = `<div class="page">
+  <div class="hero">
+    <button class="btn" onclick="openAdd()">${ic('plus')} ${T("إضافة مصدر")}</button>
+    <div class="lbl">${greet} — ${T("حصيلة رصد اليوم")}</div>
+    <div class="big" style="cursor:pointer;width:max-content" onclick="ST.f={q:'',date:'today',platform:'',source:'',category:'',profile:'',sort:'',unread:''};go('live')" title="${T("عرض مواد اليوم")}">${nf(s.today)}</div>
+    <div class="lbl">${T("مادة مرصودة مطابقة لكلماتك")}</div>
+    <div class="pills">
+      <div class="pill" onclick="ST.srcF={status:'active',platform:'',category:'',q:''};go('sources')"><b>${s.active}</b><span>${T("مصدر نشط")}${s.paused ? ' · ' + s.paused + T(' متوقف') : ''}</span></div>
+      <div class="pill" onclick="go('profiles')"><b>${s.keywords}</b><span>${T("كلمة مفتاحية")}</span></div>
+      <div class="pill" onclick="ST.f={q:'',date:'',platform:'',source:'',category:'',profile:'',sort:'',unread:'1'};go('live')"><b>${nf(s.unread)}</b><span>${T("غير مقروءة")}</span></div>
+      ${s.problems ? `<div class="pill" style="background:rgba(245,158,11,.3)" onclick="ST.srcF={status:'problems',platform:'',category:'',q:''};go('sources')"><b>${s.problems}</b><span>${T("مصدر يحتاج انتباهك")}</span></div>` : ''}
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.7fr 1fr;margin-top:16px">
+    <div class="card"><h3>${T("نشاط الرصد")} <small>${T("آخر 7 أيام")}</small></h3>${areaChart(s.days)}</div>
+    <div class="card"><h3>${T("حسب المنصة")}</h3>
+      ${tot ? `<div class="row" style="gap:20px;flex-wrap:nowrap">${donut(s.platforms, tot)}<div class="legend">${s.platforms.map(p => `<div class="mini" style="padding:6px 8px" onclick="ST.f={q:'',date:'',platform:'${p.platform === 'rss' ? 'website' : p.platform}',source:'',category:'',profile:'',sort:'',unread:''};go('live')">${pb(p.platform)}<span>${T((PL[p.platform] || {}).n) || p.platform}</span><b>${Math.round(p.c / tot * 100)}%</b></div>`).join('')}</div></div>` : empty('radar', T('لا بيانات بعد'), T('ستظهر هنا فور رصد أول مادة'))}
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:16px">
+    <div class="card" style="grid-column:span 2"><h3>${T("أحدث المواد")} <small><a href="#" onclick="go('live');return false" style="color:var(--a1)">${T("عرض الكل")}</a></small></h3>
+      ${latest.items.length ? latest.items.map(it => `<div class="mini" onclick="go('live')">${av(it.source_avatar, it.source_name, it.platform, 'sm')}<div style="flex:1;min-width:0"><div class="nm">${esc(it.title)}</div><div class="hint">${esc(it.source_name)} · ${ago(it.published)}</div></div></div>`).join('') : empty('radar', T('لا مواد بعد'), T('أضف مصادر وكلمات مفتاحية لتبدأ'))}
+    </div>
+    <div class="card"><h3>${T("الأنشط اليوم")}</h3>
+      ${s.top_sources.length ? s.top_sources.slice(0, 6).map(x => `<div class="mini" onclick="ST.f={...ST.f,source:'${x.id}'};go('live')">${av(x.avatar, x.name, x.platform, 'sm')}<span class="nm">${esc(x.name)}</span><span class="ct">${x.c}</span></div>`).join('') : T('<div class="hint" style="padding:20px 0;text-align:center">لا شيء اليوم بعد</div>')}
+    </div>
+  </div>
+  ${s.profiles.length ? `<div class="card" style="margin-top:16px"><h3>${T("ملفات الرصد")} <small><a href="#" onclick="go('profiles');return false" style="color:var(--a1)">${T("إدارة")}</a></small></h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">${s.profiles.map(p => { const mx = Math.max(1, ...s.profiles.map(q => q.today)); return `<div class="mini" style="display:block" onclick="ST.f={...ST.f,profile:'${p.id}'};go('live')"><div class="row" style="justify-content:space-between"><b>${esc(p.name)}</b><span class="ct">${p.today}<span class="hint"> ${T("اليوم")}</span></span></div><div class="bar2"><i style="width:${p.today / mx * 100}%;background:${p.color}"></i></div></div>`; }).join('')}</div></div>` : ''}
+  </div>`;
+}
+function areaChart(days) {
+  const W = 600, H = 190, P = 26, mx = Math.max(4, ...days.map(d => d.count));
+  const pts = days.map((d, i) => [LANG === 'en' ? P + i * (W - 2 * P) / 6 : W - P - i * (W - 2 * P) / 6, H - 30 - d.count / mx * (H - 60)]);
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const wd = d => new Date(d + 'T12:00').toLocaleDateString(LOC, {weekday:'short'});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cff" stop-opacity=".35"/><stop offset="1" stop-color="#4f7cff" stop-opacity="0"/></linearGradient><linearGradient id="al" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${H - 30 - f * (H - 60)}" y2="${H - 30 - f * (H - 60)}" stroke="currentColor" stroke-opacity=".07"/>`).join('')}
+  <path d="${path} L${pts[6][0]} ${H - 30} L${pts[0][0]} ${H - 30} Z" fill="url(#ag)"/><path d="${path}" fill="none" stroke="url(#al)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === 6 ? 6 : 4}" fill="${i === 6 ? '#22d3ee' : 'var(--card)'}" stroke="#4f7cff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${days[i].count}</text><text x="${p[0]}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".55">${wd(days[i].date)}</text>`).join('')}</svg>`;
+}
+function donut(pl, tot) {
+  let a = -Math.PI / 2, out = '';
+  const R = 52, r = 34;
+  pl.forEach(p => {
+    const f = p.c / tot, b = a + f * Math.PI * 2 - (f < 1 ? .03 : 0), L = f > .5 ? 1 : 0, col = (PL[p.platform] || PL.website).c;
+    if (f >= .999) { out += `<circle cx="60" cy="60" r="${(R + r) / 2}" fill="none" stroke="${col}" stroke-width="${R - r}"/>`; }
+    else out += `<path d="M${60 + R * Math.cos(a)} ${60 + R * Math.sin(a)} A${R} ${R} 0 ${L} 1 ${60 + R * Math.cos(b)} ${60 + R * Math.sin(b)} L${60 + r * Math.cos(b)} ${60 + r * Math.sin(b)} A${r} ${r} 0 ${L} 0 ${60 + r * Math.cos(a)} ${60 + r * Math.sin(a)} Z" fill="${col}"/>`;
+    a += f * Math.PI * 2;
+  });
+  return `<svg viewBox="0 0 120 120" width="130" height="130">${out}<text x="60" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">${nf(tot)}</text><text x="60" y="75" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">${T("مادة")}</text></svg>`;
+}
+
+/* ═════════ الرصد المباشر / المحفوظة ═════════ */
+let SOURCES = [], PROFILES = [];
+async function viewFeed(saved) {
+  [SOURCES, PROFILES] = await Promise.all([api('/api/sources'), api('/api/profiles'), loadCats()]);
+  const f = ST.f;
+  const used = new Set(SOURCES.map(s => s.platform === 'rss' ? 'website' : s.platform));
+  const plats = ['website', 'facebook', 'x', 'youtube', 'telegram', 'gnews', 'instagram', 'tiktok'].filter(p => used.has(p) || ['website', 'facebook', 'x', 'youtube', 'telegram'].includes(p));
+  $('#main').innerHTML = `<div class="page">
+  <div class="head"><div><h1>${saved ? T('المحفوظة') : T('الرصد المباشر')}</h1><p id="cnt">…</p></div>
+    <div class="row">${saved ? '' : `<button class="btn ghost" onclick="readAll()">${ic('checks')} ${T("تعليم الكل كمقروء")}</button>`}<button class="btn ghost" id="csvBtn">${ic('down')} Excel</button><button class="btn pri" onclick="openReport(${saved})">${ic('doc')} ${T('تقرير PDF')}</button></div></div>
+  <div class="chips" style="margin-bottom:14px">
+    <button class="chip ${!f.platform ? 'on' : ''}" data-p="">${ic('radar')} ${T("الكل")}</button>
+    ${plats.map(p => `<button class="chip ${f.platform === p ? 'on' : ''}" data-p="${p}">${pb(p)} ${T(PL[p].n)}</button>`).join('')}
+  </div>
+  <div class="row" style="margin-bottom:18px">
+    <div class="search">${ic('search')}<input class="in" id="fQ" placeholder="${T("ابحث في المواد…")}" value="${esc(f.q)}"></div>
+    <select class="in" id="fDate"><option value="">${T("كل الأوقات")}</option><option value="today">${T("اليوم")}</option><option value="yesterday">${T("أمس")}</option><option value="week">${T("آخر 7 أيام")}</option><option value="month">${T("آخر 30 يومًا")}</option><option value="pick">${T("يوم محدد…")}</option></select>
+    <input class="in" type="date" id="fDay" style="display:none">
+    <select class="in" id="fSrc"><option value="">${T("كل المصادر")}</option>${SOURCES.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
+    <select class="in" id="fCat"><option value="">${T("كل التصنيفات")}</option>${CATS.map(c => `<option value="${esc(c.name)}">${esc(T(c.name))}</option>`).join('')}</select>
+    ${PROFILES.length ? `<select class="in" id="fProf"><option value="">${T("كل ملفات الرصد")}</option>${PROFILES.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>` : ''}
+    <div class="seg" id="fSort"><button data-v="">${T("الأحدث")}</button><button data-v="source">${T("حسب المصدر")}</button>${saved ? '' : T('<button data-v="unread">غير المقروء</button>')}</div>
+  </div>
+  <div class="newbar" id="newBar" onclick="viewFeed(${saved})"></div>
+  <div class="feed" id="list"></div>
+  <div style="text-align:center;margin-top:18px"><button class="btn" id="more" style="display:none">${T("تحميل المزيد")}</button></div></div>`;
+  const isDay = /^\d{4}/.test(f.date);
+  $('#fDate').value = isDay ? 'pick' : f.date; if (isDay) { $('#fDay').style.display = ''; $('#fDay').value = f.date; }
+  $('#fSrc').value = f.source; $('#fCat').value = f.category; if ($('#fProf')) $('#fProf').value = f.profile;
+  const sortV = f.unread ? 'unread' : f.sort;
+  document.querySelectorAll('#fSort button').forEach(b => { b.classList.toggle('on', b.dataset.v === sortV); b.onclick = () => { ST.f.sort = b.dataset.v === 'source' ? 'source' : ''; ST.f.unread = b.dataset.v === 'unread' ? '1' : ''; document.querySelectorAll('#fSort button').forEach(x => x.classList.toggle('on', x === b)); loadFeed(saved, true); }; });
+  document.querySelectorAll('.chip[data-p]').forEach(c => c.onclick = () => { ST.f.platform = c.dataset.p; document.querySelectorAll('.chip[data-p]').forEach(x => x.classList.toggle('on', x === c)); loadFeed(saved, true); });
+  $('#fDate').onchange = () => { const v = $('#fDate').value; $('#fDay').style.display = v === 'pick' ? '' : 'none'; if (v !== 'pick') { ST.f.date = v; loadFeed(saved, true); } else $('#fDay').showPicker?.(); };
+  $('#fDay').onchange = () => { ST.f.date = $('#fDay').value; loadFeed(saved, true); };
+  $('#fSrc').onchange = () => { ST.f.source = $('#fSrc').value; loadFeed(saved, true); };
+  $('#fCat').onchange = () => { ST.f.category = $('#fCat').value; loadFeed(saved, true); };
+  if ($('#fProf')) $('#fProf').onchange = () => { ST.f.profile = $('#fProf').value; loadFeed(saved, true); };
+  let t; $('#fQ').oninput = () => { clearTimeout(t); t = setTimeout(() => { ST.f.q = $('#fQ').value.trim(); loadFeed(saved, true); }, 300); };
+  $('#more').onclick = () => loadFeed(saved, false);
+  $('#csvBtn').onclick = () => saveExport('/api/export/items.csv?' + qs(saved));
+  loadFeed(saved, true);
+}
+function qs(saved, extra) {
+  const p = new URLSearchParams();
+  Object.entries(ST.f).forEach(([k, v]) => v && p.set(k, v));
+  if (saved) p.set('saved', '1');
+  Object.entries(extra || {}).forEach(([k, v]) => p.set(k, v));
+  return p.toString();
+}
+async function loadFeed(saved, reset) {
+  if (reset) { ST.offset = 0; ST.lastDay = ''; }
+  const r = await api('/api/items?' + qs(saved, {limit: 40, offset: ST.offset}));
+  if (reset) $('#list').innerHTML = '';
+  $('#cnt').textContent = `${nf(r.total)} ${T("مادة")}${Object.values(ST.f).some(Boolean) ? T(' مطابقة للفلاتر') : ''}`;
+  if (reset && !r.items.length) {
+    $('#list').innerHTML = saved ? empty('star', T('لا توجد مواد محفوظة'), T('اضغط «حفظ» على أي مادة لتجدها هنا')) :
+      Object.values(ST.f).some(Boolean) ? empty('search', T('لا نتائج'), T('جرّب تغيير الفلاتر')) :
+      empty('radar', T('بانتظار أول مادة'), T('أضف مصادر وكلمات مفتاحية وستظهر المواد المطابقة هنا تلقائيًا'), `<button class="btn pri" onclick="openAdd()">${ic('plus')} ${T("إضافة مصدر")}</button>`);
+  }
+  let h = '';
+  for (const it of r.items) {
+    ST.maxId = Math.max(ST.maxId, it.id);
+    const dl = ST.f.sort === 'source' ? it.source_name : dayLabel(it.published);
+    if (dl !== ST.lastDay) { h += `<div class="day"><span>${esc(dl)}</span></div>`; ST.lastDay = dl; }
+    h += post(it);
+  }
+  $('#list').insertAdjacentHTML('beforeend', h);
+  ST.offset += r.items.length;
+  $('#more').style.display = ST.offset < r.total ? '' : 'none';
+}
+function post(it) {
+  const tags = (it.matched || '').split('، ').filter(Boolean).map(k => `<span class="tag">#${esc(k)}</span>`).join('');
+  const tx = it.summary && it.summary.trim() !== it.title.trim() ? `<div class="tx" onclick="this.classList.toggle('open')">${esc(it.summary)}</div>` : '';
+  return `<article class="post ${it.read ? '' : 'unread'}" id="it${it.id}">
+    ${av(it.source_avatar, it.source_name, it.platform)}
+    <div class="bd">
+      <div class="top"><b onclick="ST.f={...ST.f,source:'${it.source_id}'};viewFeed(VIEW==='saved')">${esc(it.source_name)}</b>${catTag(it.category)}<span class="tm" title="${new Date(it.published * 1000).toLocaleString(LOC)}">${ago(it.published)}</span></div>
+      <h4><a href="${esc(it.link)}" target="_blank" onclick="mark(${it.id},'read',1)">${esc(it.title)}</a></h4>
+      ${tx}
+      ${tags || it.important ? `<div class="tags">${it.important ? T('<span class="tag imp">مهم</span>') : ''}${tags}</div>` : ''}
+      <div class="acts ${it.saved ? 'keep' : ''}">
+        <button class="${it.saved ? 'on' : ''}" title="${it.saved ? T('إلغاء الحفظ') : T('حفظ')}" onclick="mark(${it.id},'save',null,this)">${ic('star')}</button>
+        <button title="${T("نسخ")}" onclick="copyItem(${it.id})">${ic('copy')}</button>
+        <button title="${T("فتح الأصل")}" onclick="api('/api/open',{url:'${esc(it.link).replace(/'/g, '%27')}'})">${ic('ext')}</button>
+        <button class="${it.important ? 'on' : ''}" title="${T("مهم")}" onclick="mark(${it.id},'important',null,this)">${ic('flag')}</button>
+        <button title="${T("مقروء")} / ${T("غير مقروء")}" onclick="mark(${it.id},'read',null,this)">${ic('eye')}</button>
+      </div>
+    </div>
+    ${it.image ? `<img class="th" src="${esc(it.image)}" loading="lazy" onerror="this.remove()">` : ''}
+  </article>`;
+}
+async function mark(id, field, value, btn) {
+  const r = await api(`/api/items/${id}/${field}`, value === null ? {} : {value});
+  const el = $('#it' + id); if (!el) return refreshBadge();
+  el.classList.toggle('unread', !r.read);
+  if (btn && field === 'save') { btn.classList.toggle('on', !!r.saved); btn.parentElement.classList.toggle('keep', !!r.saved); }
+  if (btn && field === 'important') { btn.classList.toggle('on', !!r.important); const tg = el.querySelector('.tags'); if (r.important) { if (tg) tg.insertAdjacentHTML('afterbegin', T('<span class="tag imp">مهم</span>')); else el.querySelector('.bd').insertAdjacentHTML('beforeend', T('<div class="tags"><span class="tag imp">مهم</span></div>')); } else el.querySelector('.tag.imp')?.remove(); }
+  refreshBadge();
+}
+async function copyItem(id) {
+  const el = $('#it' + id), a = el.querySelector('h4 a'), tx = el.querySelector('.tx');
+  const txt = `${a.innerText}\n${tx ? tx.innerText + '\n' : ''}${T("المصدر:")} ${el.querySelector('.top b').innerText}\n${a.href}`;
+  try { await navigator.clipboard.writeText(txt); toast(T('تم النسخ')); } catch (e) { toast(T('تعذر النسخ')); }
+}
+async function readAll() { await api('/api/items/read_all', {}); document.querySelectorAll('.post.unread').forEach(e => e.classList.remove('unread')); refreshBadge(); toast(T('تم تعليم الكل كمقروء')); }
+async function saveExport(u) { const r = await api(u); toast(r.saved ? T('حُفظ الملف في مجلد التنزيلات') : (r.error || T('تعذر الحفظ'))); }
+
+/* ═════════ تقرير PDF ═════════ */
+async function openReport(saved) {
+  const S = SETTINGS, f = ST.f;
+  const today = new Date().toISOString().slice(0, 10);
+  const hasLogo = await fetch('/api/report/logo', {method: 'HEAD'}).then(r => r.ok).catch(() => false);
+  const sw = (k, on, t, d) => `<label class="switch"><span class="t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><input type="checkbox" id="${k}" ${on ? 'checked' : ''}><i class="k"></i></label>`;
+  const themes = {blue: ['#1d4ed8', '#0ea5e9'], green: ['#047857', '#10b981'], maroon: ['#7f1d1d', '#be123c'], purple: ['#5b21b6', '#8b5cf6'], slate: ['#1e293b', '#475569'], gold: ['#92400e', '#d97706']};
+  let theme = S.report_theme || 'blue';
+  openM('mBox', `<h2>${ic('doc')} ${T('تقرير PDF')}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    <label class="field"><span>${T('عنوان التقرير')}</span><input class="in" id="rTitle" style="width:100%" value="${esc(T('تقرير الرصد الإعلامي'))}"></label>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <label class="field"><span>${T('اسم الجهة')}</span><input class="in" id="rOrg" style="width:100%" value="${esc(S.report_org || '')}" placeholder="${T('مثال: قناة الجنوب اليوم')}"></label>
+      <label class="field"><span>${T('إعداد')}</span><input class="in" id="rBy" style="width:100%" value="${esc(S.report_by || '')}" placeholder="${T('اسم معدّ التقرير')}"></label>
+    </div>
+    <div class="field"><span>${T('الفترة')}</span><div class="seg" id="rPer" style="flex-wrap:wrap">${[['today', 'اليوم'], ['yesterday', 'أمس'], ['week', 'آخر 7 أيام'], ['month', 'آخر 30 يومًا'], ['custom', 'فترة مخصصة'], ['filters', 'حسب الفلاتر الحالية']].map(([k, v]) => `<button data-v="${k}">${T(v)}</button>`).join('')}</div>
+      <div class="row" id="rCustom" style="margin-top:8px;display:none"><input class="in" type="date" id="rFrom" value="${today}"> → <input class="in" type="date" id="rTo" value="${today}"></div></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <label class="field"><span>${T('تجميع المواد')}</span><select class="in" id="rGroup" style="width:100%">${[['day', 'حسب اليوم'], ['source', 'حسب المصدر'], ['platform', 'حسب المنصة'], ['category', 'حسب التصنيف'], ['profile', 'حسب ملف الرصد'], ['none', 'بدون تجميع']].map(([k, v]) => `<option value="${k}" ${S.report_group === k ? 'selected' : ''}>${T(v)}</option>`).join('')}</select></label>
+      <label class="field"><span>${T('عدد المواد')}</span><select class="in" id="rMax" style="width:100%">${[25, 50, 100, 200, 500, 1000].map(n => `<option ${String(n) === (S.report_max || '100') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="field"><span>${T('الترتيب')}</span><select class="in" id="rOrder" style="width:100%"><option value="">${T('الأحدث أولًا')}</option><option value="asc" ${S.report_order === 'asc' ? 'selected' : ''}>${T('الأقدم أولًا')}</option></select></label>
+    </div>
+    <div class="field"><span>${T('لون التقرير')}</span><div class="swatches" id="rTheme">${Object.entries(themes).map(([k, c]) => `<i data-c="${k}" class="${k === theme ? 'on' : ''}" style="background:linear-gradient(135deg,${c[0]},${c[1]})"></i>`).join('')}</div></div>
+    <div class="field"><span>${T('شعار الجهة')}</span><div class="row"><label class="btn sm">${ic('up')} ${T('رفع شعار')}<input type="file" accept="image/*" hidden id="rLogoF"></label>
+      <span class="hint" id="rLogoS">${hasLogo ? T('✓ شعار مرفوع') : T('بدون شعار — يُستخدم شعار مرقاب')}</span>${hasLogo ? `<button class="btn sm ghost danger" id="rLogoDel">${T('إزالة')}</button>` : ''}</div></div>
+    ${sw('rSum', S.report_sum !== '0', T('ملخص إحصائي ورسوم بيانية'), T('عدد المواد، المنصات، أكثر المصادر نشرًا، أبرز الكلمات'))}
+    ${sw('rText', S.report_text !== '0', T('نص المادة'), '')}
+    ${sw('rImg', S.report_img === '1', T('صور المواد'), '')}
+    ${sw('rLinks', S.report_links !== '0', T('روابط المواد'), '')}
+    ${sw('rImp', false, T('المواد المهمة فقط'), '')}
+    ${sw('rLand', S.report_orient === 'landscape', T('صفحة بالعرض'), '')}
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" id="rPrev">${ic('eye')} ${T('معاينة')}</button><button class="btn pri" id="rGo">${ic('down')} ${T('حفظ PDF')}</button></div>`);
+  let per = Object.values(f).some(Boolean) ? 'filters' : 'today';
+  const setPer = v => { per = v; document.querySelectorAll('#rPer button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#rCustom').style.display = v === 'custom' ? 'flex' : 'none'; };
+  document.querySelectorAll('#rPer button').forEach(b => b.onclick = () => setPer(b.dataset.v)); setPer(per);
+  document.querySelectorAll('#rTheme i').forEach(i => i.onclick = () => { theme = i.dataset.c; document.querySelectorAll('#rTheme i').forEach(x => x.classList.toggle('on', x === i)); });
+  let logo = hasLogo;
+  $('#rLogoF').onchange = async e => { const file = e.target.files[0]; if (!file) return; const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); }); const r = await api('/api/report/logo', {data}); if (r.error) return toast(T(r.error)); logo = true; $('#rLogoS').textContent = T('✓ شعار مرفوع'); };
+  if ($('#rLogoDel')) $('#rLogoDel').onclick = async () => { await api('/api/report/logo', {data: ''}); logo = false; $('#rLogoS').textContent = T('بدون شعار — يُستخدم شعار مرقاب'); $('#rLogoDel').remove(); };
+  const build = () => {
+    const p = new URLSearchParams();
+    p.set('title', $('#rTitle').value.trim()); p.set('org', $('#rOrg').value.trim()); p.set('by', $('#rBy').value.trim());
+    p.set('group', $('#rGroup').value); p.set('max', $('#rMax').value); if ($('#rOrder').value) p.set('order', 'asc');
+    p.set('theme', theme); p.set('lang', LANG); if (logo) p.set('logo', '1');
+    p.set('sum', $('#rSum').checked ? '1' : '0'); p.set('text', $('#rText').checked ? '1' : '0'); p.set('img', $('#rImg').checked ? '1' : '0'); p.set('links', $('#rLinks').checked ? '1' : '0');
+    if ($('#rImp').checked) p.set('important', '1'); if ($('#rLand').checked) p.set('orient', 'landscape');
+    if (saved) p.set('saved', '1');
+    if (per === 'filters') { Object.entries(f).forEach(([k, v]) => v && k !== 'sort' && p.set(k, v)); }
+    else if (per === 'custom') { p.set('from', $('#rFrom').value); p.set('to', $('#rTo').value); }
+    else p.set('date', per);
+    api('/api/settings', {report_org: $('#rOrg').value.trim(), report_by: $('#rBy').value.trim(), report_theme: theme, report_group: $('#rGroup').value, report_max: $('#rMax').value,
+      report_order: $('#rOrder').value, report_sum: p.get('sum'), report_text: p.get('text'), report_img: p.get('img'), report_links: p.get('links'), report_orient: $('#rLand').checked ? 'landscape' : ''}).then(async () => SETTINGS = await api('/api/settings'));
+    return p.toString();
+  };
+  $('#rPrev').onclick = () => {
+    const qs = build();
+    const box = $('#mBoxIn'); box.style.width = 'min(1000px,96vw)';
+    box.innerHTML = `<h2>${ic('eye')} ${T('معاينة التقرير')}<button class="iconbtn" onclick="openReport(${saved})">${ic('x')}</button></h2>
+      <iframe src="/report.html?${qs}&screen=1" style="width:100%;height:70vh;border:0;border-radius:12px;background:#e5e9f0"></iframe>
+      <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="openReport(${saved})">${T('رجوع للتخصيص')}</button><button class="btn pri" id="rGo2">${ic('down')} ${T('حفظ PDF')}</button></div>`;
+    $('#rGo2').onclick = () => savePDF(qs);
+  };
+  $('#rGo').onclick = () => savePDF(build());
+}
+async function savePDF(qs) {
+  closeM('mBox'); $('#mBoxIn').style.width = '';
+  toast(T('جارٍ إنشاء التقرير…'));
+  const r = await api('/api/report/pdf', {qs});
+  toast(r.saved ? T('حُفظ التقرير في مجلد التنزيلات وفُتح') : T(r.error || 'تعذر الحفظ'));
+}
+document.getElementById('mBox').addEventListener('mousedown', e => { if (e.target.id === 'mBox') $('#mBoxIn').style.width = ''; });
+
+/* ═════════ المصادر ═════════ */
+async function viewSources() {
+  const [all, profs] = await Promise.all([api('/api/sources'), api('/api/profiles'), loadCats()]);
+  PROFILES = profs;
+  SOURCES = all;
+  const F = ST.srcF;
+  const cnt = st => all.filter(s => st.includes(s.status)).length;
+  const used = [...new Set(all.map(s => s.platform === 'rss' ? 'website' : s.platform))];
+  $('#main').innerHTML = `<div class="page">
+  <div class="head"><div><h1>${T("المصادر")}</h1><p>${all.length} ${T("مصدر")} · ${cnt(['active', 'updating'])} ${T("نشط")} · ${cnt(['paused'])} ${T("متوقف")}${cnt(['error', 'expired']) ? ` · <span style="color:var(--amber)">${cnt(['error', 'expired'])} ${T("بحاجة لانتباه")}</span>` : ''}</p></div>
+    <div class="row"><button class="btn ghost" onclick="go('log')">${ic('clock')} ${T("السجل")}</button>
+    <button class="iconbtn" title="${T("تصدير القائمة")}" onclick="saveExport('/api/export/sources')">${ic('down')}</button>
+    <label class="iconbtn" title="${T("استيراد قائمة مصادر")}">${ic('up')}<input type="file" accept=".json,.txt,.csv" hidden onchange="importSources(this)"></label>
+    <button class="btn pri" onclick="openAdd()">${ic('plus')} ${T("إضافة مصدر")}</button></div></div>
+  <div class="row" style="margin-bottom:14px">
+    <div class="search">${ic('search')}<input class="in" id="sQ" placeholder="${T("ابحث عن مصدر…")}" value="${esc(F.q)}"></div>
+    <div class="seg" id="sSt">${[['', T('الكل')], ['active', T('نشطة')], ['paused', T('متوقفة')], ['problems', T('بها مشكلة')]].map(([k, v]) => `<button data-v="${k}" class="${F.status === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+  </div>
+  <div class="chips" style="margin-bottom:18px">
+    <button class="chip ${!F.platform && !F.category ? 'on' : ''}" data-sp="">${T("كل المنصات")}</button>
+    ${used.map(p => `<button class="chip ${F.platform === p ? 'on' : ''}" data-sp="${p}">${pb(p)} ${T(PL[p].n)} <span class="n">${all.filter(s => (s.platform === 'rss' ? 'website' : s.platform) === p).length}</span></button>`).join('')}
+    ${CATS.filter(c => c.count).map(c => `<button class="chip ${F.category === c.name ? 'on' : ''}" data-sc="${esc(c.name)}"><i style="width:10px;height:10px;border-radius:4px;background:${c.color}"></i> ${esc(T(c.name))} <span class="n">${c.count}</span></button>`).join('')}
+  </div>
+  <div class="sgrid" id="sgrid"></div></div>`;
+  document.querySelectorAll('#sSt button').forEach(b => b.onclick = () => { F.status = b.dataset.v; viewSources(); });
+  document.querySelectorAll('[data-sp]').forEach(c => c.onclick = () => { F.platform = c.dataset.sp; F.category = ''; viewSources(); });
+  document.querySelectorAll('[data-sc]').forEach(c => c.onclick = () => { F.category = F.category === c.dataset.sc ? '' : c.dataset.sc; F.platform = ''; viewSources(); });
+  $('#sQ').oninput = e => { F.q = e.target.value; renderSrc(); };
+  renderSrc();
+  clearTimeout(ST.srcTimer);
+  if (all.some(s => s.status === 'updating')) ST.srcTimer = setTimeout(() => VIEW === 'sources' && !document.querySelector('.modal.on') && viewSources(), 3500);
+}
+function renderSrc() {
+  const F = ST.srcF, q = F.q.trim().toLowerCase();
+  const list = SOURCES.filter(s => (!F.status || (F.status === 'active' ? ['active', 'updating'].includes(s.status) : F.status === 'problems' ? ['error', 'expired'].includes(s.status) : s.status === F.status))
+    && (!F.platform || (s.platform === 'rss' ? 'website' : s.platform) === F.platform) && (!F.category || s.category === F.category)
+    && (!q || (s.name + ' ' + s.url + ' ' + s.username).toLowerCase().includes(q)));
+  $('#sgrid').innerHTML = list.length ? list.map(scard).join('') : `<div style="grid-column:1/-1">${SOURCES.length ? empty('search', T('لا توجد مصادر مطابقة'), '') : empty('link', T('لا توجد مصادر بعد'), T('الصق رابط أي موقع أو صفحة فيسبوك أو حساب X أو قناة يوتيوب أو تيليجرام'), `<button class="btn pri" onclick="openAdd()">${ic('plus')} ${T("إضافة أول مصدر")}</button>`)}</div>`;
+  $('#sgrid').classList.toggle('selmode', ST.sel.size > 0);
+}
+function scard(s) {
+  const paused = s.status === 'paused';
+  const until = s.paused_until ? T(' حتى ') + new Date(s.paused_until * 1000).toLocaleString(LOC, {hour:'numeric', minute:'2-digit', day:'numeric', month:'short'}) : '';
+  return `<div class="scard ${ST.sel.has(s.id) ? 'sel' : ''}" id="sc${s.id}">
+    <span class="ck" onclick="toggleSel(${s.id})">${ic('check', 3)}</span>
+    <div class="tp">${av(s.avatar, s.name, s.platform, 'lg')}
+      <div style="min-width:0;flex:1"><div class="nm">${s.pinned ? '<span style="color:var(--a1)">●</span> ' : ''}${esc(s.name)}</div><div class="us">${esc(s.username || s.url.replace(/^https?:\/\/(www\.)?/, ''))}</div>
+      <div class="row" style="gap:8px;margin-top:6px"><span class="st ${s.status}"><i></i>${T(STN[s.status]) || s.status}${paused ? until : ''}</span>${catTag(s.category)}</div></div></div>
+    ${kwSummary(s)}
+    ${s.fetch_mode === 'site' && (s.methods || []).length ? `<div class="ksum">${ic('radar')} ${(s.methods || []).filter(m => m.ok && m.kind !== 'monitor' && m.count).map(m => T(MK[m.kind][0])).join(' · ') || T('بانتظار أول فحص')}</div>` : ''}
+    ${s.last_error && ['error', 'expired'].includes(s.status) ? `<div class="err">${esc(T(s.last_error))}</div>` : ''}
+    <div class="mt"><div><b>${nf(s.item_count)}</b>${T("مادة")}</div><div><b>${s.interval_min < 60 ? s.interval_min + T(' د') : s.interval_min / 60 + T(' س')}</b>${T("دورية الفحص")}</div><div><b>${s.last_success ? ago(s.last_success) : '—'}</b>${T("آخر فحص")}</div></div>
+    <div class="bt">
+      ${paused ? `<button class="btn sm" onclick="act([${s.id}],'resume')">${ic('play')} ${T("استئناف")}</button>` : `<button class="btn sm" onclick="act([${s.id}],'pause')">${ic('pause')} ${T("إيقاف")}</button>`}
+      ${['facebook', 'x', 'instagram', 'tiktok'].includes(s.platform) && (s.status === 'expired' || (!s.item_count && (s.last_error || '').includes('تسجيل'))) ? `<button class="btn sm pri" onclick="brLogin('${s.platform}')">${ic('lock')} ${T('تسجيل الدخول')}</button>` : `<button class="btn sm ghost" onclick="ST.f={...ST.f,source:'${s.id}'};go('live')">${ic('eye')} ${T("المواد")}</button>`}
+      <span style="flex:1"></span>
+      <button class="iconbtn" title="${T("إعدادات المصدر")}" onclick="srcSettings(${s.id})">${ic('gear')}</button>
+      <button class="iconbtn" title="${T("حذف")}" style="color:var(--red)" onclick="act([${s.id}],'delete')">${ic('trash')}</button>
+    </div></div>`;
+}
+function toggleSel(id) { ST.sel.has(id) ? ST.sel.delete(id) : ST.sel.add(id); $('#sc' + id)?.classList.toggle('sel', ST.sel.has(id)); $('#sgrid').classList.toggle('selmode', ST.sel.size > 0); updBulk(); }
+function updBulk() {
+  const b = $('#bulk');
+  if (!ST.sel.size) { b.classList.remove('on'); return; }
+  b.innerHTML = `<b>${ST.sel.size} ${T("محدد")}</b>
+    <button onclick="bulk('pause')">${ic('pause')} ${T("إيقاف")}</button><button onclick="pauseFor([...ST.sel])">${ic('clock')} ${T("إيقاف مؤقت")}</button>
+    <button onclick="bulk('resume')">${ic('play')} ${T("استئناف")}</button><button onclick="bulk('refresh')">${ic('refresh')} ${T("فحص الآن")}</button>
+    <button onclick="moveCat()">${ic('tag')} ${T("نقل لتصنيف")}</button><button class="dg" onclick="bulk('delete')">${ic('trash')} ${T("حذف")}</button>
+    <button onclick="selAll()">${T("تحديد الكل")}</button><button onclick="ST.sel.clear();renderSrc();updBulk()">${ic('x')}</button>`;
+  b.classList.add('on');
+}
+function selAll() { document.querySelectorAll('.scard').forEach(c => ST.sel.add(+c.id.slice(2))); renderSrc(); updBulk(); }
+const bulk = a => act([...ST.sel], a);
+async function act(ids, action, extra) {
+  if (!ids.length) return;
+  if (action === 'delete') return confirmDelete(ids, extra);
+  await api('/api/sources/action', {ids, action, ...(extra || {})});
+  toast({pause:T('تم الإيقاف'), resume:T('تم الاستئناف'), delete:T('حُذف'), restore:T('تمت الاستعادة'), purge:T('تم الحذف النهائي'), refresh:T('جارٍ الفحص…'), rediscover:T('جارٍ تحديث البيانات…')}[action] || T('تم'));
+  if (action !== 'refresh') { ST.sel.clear(); updBulk(); }
+  VIEW === 'trash' ? viewTrash() : VIEW === 'sources' ? viewSources() : null;
+}
+function confirmDelete(ids) {
+  const one = ids.length === 1 ? SOURCES.find(s => s.id === ids[0]) : null;
+  const n = ids.reduce((t, id) => t + ((SOURCES.find(s => s.id === id) || {}).item_count || 0), 0);
+  openM('mBox', `<div style="text-align:center;padding:6px 4px">
+    <div class="ill" style="width:68px;height:68px;margin:0 auto 14px;border-radius:22px;background:rgba(244,63,94,.12);color:var(--red);display:grid;place-items:center">${ic('trash', 1.8).replace('width="18" height="18"', 'width="32" height="32"')}</div>
+    <h2 style="justify-content:center;margin-bottom:8px">${T("حذف")} ${one ? '«' + esc(one.name) + '»' : ids.length + T(' مصادر')}${LANG === 'en' ? '?' : '؟'}</h2>
+    <p class="hint">${T("سيُحذف")} ${one ? T('المصدر') : T('المصادر')} ${T("نهائيًا مع")} ${n ? '<b>' + nf(n) + T('</b> مادة مرصودة') : T('كل موادها')}${T("، ولا يمكن التراجع.")}</p>
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button>
+    <button class="btn" style="background:var(--red);color:#fff;border:0" id="delGo">${ic('trash')} ${T("حذف نهائي")}</button></div></div>`);
+  $('#delGo').onclick = async () => {
+    $('#delGo').disabled = true;
+    await api('/api/sources/action', {ids, action: 'delete'});
+    closeM('mBox'); ST.sel.clear(); updBulk();
+    toast(ids.length > 1 ? `${T("حُذفت")} ${ids.length} ${T("مصادر")}` : T('حُذف المصدر'));
+    refreshBadge(); if (VIEW === 'sources') viewSources();
+  };
+}
+function pauseFor(ids) {
+  openM('mBox', `<h2>${ic('clock')} ${T("إيقاف مؤقت")}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2><p class="hint" style="margin-bottom:14px">${T("يتوقف الرصد للمدة المحددة ثم يُستأنف تلقائيًا.")}</p>
+    <div class="plats" style="grid-template-columns:repeat(3,1fr)">${[[30, T('30 دقيقة')], [60, T('ساعة')], [180, T('3 ساعات')], [720, T('12 ساعة')], [1440, T('يوم')], [10080, T('أسبوع')]].map(([m, t]) => `<div style="cursor:pointer;font-size:13px" onclick="closeM('mBox');act(${JSON.stringify(ids)},'pause',{minutes:${m}})">${ic('clock')}${t}</div>`).join('')}</div>`);
+}
+function moveCat() {
+  openM('mBox', `<h2>${ic('tag')} ${T("نقل إلى تصنيف")}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    ${CATS.map(c => `<div class="catrow" style="cursor:pointer" onclick="doMove('${esc(c.name)}')"><i class="dot" style="background:${c.color}"></i><span class="nm">${esc(T(c.name))}</span></div>`).join('')}`);
+}
+async function doMove(name) { for (const id of ST.sel) await api('/api/sources/' + id, {category: name}); closeM('mBox'); toast(T('تم النقل')); ST.sel.clear(); updBulk(); viewSources(); }
+async function srcSettings(id) {
+  PROFILES = await api('/api/profiles');
+  const s = SOURCES.find(x => x.id === id) || (await api('/api/sources')).find(x => x.id === id);
+  const lg = await api('/api/log?source=' + id);
+  const sw = (k, on, t, d) => `<label class="switch"><span class="t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><input type="checkbox" id="${k}" ${on ? 'checked' : ''}><i class="k"></i></label>`;
+  openM('mBox', `<h2>${av(s.avatar, s.name, s.platform)}<span style="min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</div><a class="hint" href="${esc(s.url)}" target="_blank" dir="ltr" style="font-weight:400">${esc(s.url)}</a></span><button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    <label class="field"><span>${T("الاسم")}</span><input class="in" id="ssName" style="width:100%" value="${esc(s.name)}"></label>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <label class="field"><span>${T("التصنيف")}</span><select class="in" id="ssCat" style="width:100%">${CATS.map(c => `<option value="${esc(c.name)}" ${c.name === s.category ? 'selected' : ''}>${esc(T(c.name))}</option>`).join('')}${s.category && !CATS.some(c => c.name === s.category) ? `<option selected>${esc(s.category)}</option>` : ''}</select></label>
+      <label class="field"><span>${T("دورية الفحص")}</span><select class="in" id="ssInt" style="width:100%">${[1, 5, 15, 30, 60, 180].map(m => `<option value="${m}" ${m === s.interval_min ? 'selected' : ''}>${T("كل")} ${m < 60 ? m + T(' دقيقة') : m / 60 + T(' ساعة')}</option>`).join('')}</select></label>
+    </div>
+    ${sw('ssAll', s.receive_all, T('استقبال كل ما ينشره المصدر'), T('مع تمييز الكلمات المطابقة — أوقفه لاستقبال المطابق للكلمات فقط'))}
+    ${kwSection(s)}
+    ${sw('ssPri', s.priority, T('مصدر ذو أولوية'), T('تُعلَّم مواده «مهم» تلقائيًا'))}
+    ${sw('ssPin', s.pinned, T('تثبيت في أعلى القائمة'))}
+    <div class="row" style="margin:16px 0 6px">
+      <button class="btn sm" onclick="closeM('mBox');act([${id}],'rediscover')">${ic('refresh')} ${T("تحديث الاسم والصورة")}</button>
+      <button class="btn sm" onclick="closeM('mBox');act([${id}],'refresh')">${ic('radar')} ${T("فحص الآن")}</button>
+      <button class="btn sm" onclick="pauseFor([${id}])">${ic('clock')} ${T("إيقاف مؤقت")}</button>
+      ${['facebook', 'x', 'instagram', 'tiktok'].includes(s.platform) ? `<button class="btn sm" onclick="closeM('mBox');brLogin('${s.platform}')">${ic('lock')} ${T('تسجيل الدخول في')} ${T(PL[s.platform].n)}</button>` : ''}
+    </div>
+    ${methodsPanel(s)}
+    <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">${T("سجل المصدر")}</summary>
+      <div class="hint" style="max-height:140px;overflow:auto">${lg.map(l => `<div>${ago(l.ts)} — ${esc(T(l.action))} ${esc(T(l.detail))}</div>`).join('') || T('لا يوجد')}</div></details>
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button><button class="btn pri" id="ssSave">${ic('check')} ${T("حفظ")}</button></div>`);
+  bindReceiveAll('ssAll');
+  $('#ssSave').onclick = async () => {
+    await api('/api/sources/' + id, {name: $('#ssName').value, category: $('#ssCat').value, interval_min: +$('#ssInt').value, receive_all: $('#ssAll').checked ? 1 : 0, priority: $('#ssPri').checked ? 1 : 0, ...kwValues()});
+    if ($('#ssPin').checked !== !!s.pinned) await api('/api/sources/action', {ids: [id], action: $('#ssPin').checked ? 'pin' : 'unpin'});
+    closeM('mBox'); toast(T('تم الحفظ — تُطبَّق الكلمات على المواد الجديدة')); viewSources();
+  };
+}
+async function importSources(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const txt = await f.text(); let body;
+  try { body = {sources: JSON.parse(txt)}; } catch (e) { body = {sources: txt.split(/[\r\n,;]+/).map(u => u.trim()).filter(u => /\./.test(u)).map(url => ({url}))}; }
+  const r = await api('/api/import/sources', body);
+  toast(`${T("أُضيف")} ${r.added} · ${T("مكرر")} ${r.duplicate} · ${T("فشل")} ${r.failed}`); viewSources();
+}
+
+/* ═════════ طبقات الرصد ═════════ */
+const MK = {rss:['RSS / Atom','اكتشاف تغذية الأخبار تلقائيًا'], sitemap:['Sitemap XML','روابط المقالات الجديدة من خريطة الموقع'], scrape:['قراءة الصفحات','استخراج الأخبار من صفحة الموقع'], api:['واجهة API','واجهة بيانات الموقع (ووردبريس)'], monitor:['مراقبة التغييرات','رصد أي نص جديد يظهر في الصفحة']};
+function methodsPanel(s) {
+  if (s.fetch_mode !== 'site') {
+    const t = {telegram:T('قراءة القناة العامة مباشرة — كل منشوراتها'), browser:T('متصفح البرنامج — يقرأ كل منشورات الحساب'), gnews:T('بحث Google News بكلماتك'), rss:T('تغذية القناة — كل الفيديوهات الجديدة')}[s.fetch_mode] || '—';
+    return `<div class="kwbox"><div class="hd">${ic('radar')} ${T("طريقة الرصد")}</div><div class="hint">${t}</div></div>`;
+  }
+  const ms = s.methods || [];
+  const order = ['rss', 'sitemap', 'scrape', 'api', 'monitor'];
+  return `<div class="kwbox"><div class="hd">${ic('radar')} ${T("طبقات رصد الموقع")}</div>
+    <p class="hint">${T("تعمل الطبقات المتاحة معًا في كل فحص وتُدمج نتائجها، والقراءة والمراقبة احتياط عند تعذّرها.")}</p>
+    ${order.map((k, i) => { const m = ms.find(x => x.kind === k); const st = !m ? [T('غير متاح في هذا الموقع'), 'var(--muted)', '—'] : m.err && !m.ok ? [m.err, 'var(--amber)', '!'] : m.checked ? [m.err || `${m.count} ${T("رابط في آخر فحص")}`, 'var(--green)', '✓'] : [T('بانتظار أول فحص'), 'var(--sky)', '…'];
+      return `<div class="catrow" style="padding:8px 4px"><span style="width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;background:${st[1]}22;color:${st[1]}">${st[2]}</span>
+      <span class="nm"><b style="font-size:13px">${i + 1}. ${T(MK[k][0])}</b><div class="hint" style="font-size:11.5px">${esc(T(st[0]))}</div></span></div>`; }).join('')}
+  </div>`;
+}
+
+/* ═════════ كلمات المصدر ═════════ */
+function kwSection(s = {}) {
+  const ex = new Set(s.excluded_profiles || []);
+  const hasCustom = (s.custom_words || '').trim() || (s.custom_exclude || '').trim();
+  return `<div class="kwbox ${s.receive_all ? 'dis' : ''}" id="kwBox">
+    <div class="hd">${ic('tag')} ${T("الكلمات المفتاحية لهذا المصدر")}</div>
+    <div class="alln">✓ ${T("يستقبل كل ما ينشره الحساب، وتُميَّز الكلمات المطابقة على كل منشور، وتُستبعد المنشورات التي فيها كلماتك المستبعدة أدناه.")}</div>
+    ${PROFILES.length ? `<p class="hint">${T("ملفات الرصد العامة تُطبَّق تلقائيًا — اضغط على أي ملف لاستبعاده من هذا المصدر فقط.")}</p>
+    <div class="pchips">${PROFILES.filter(p => p.active).map(p => `<span class="pchip ${ex.has(p.id) ? 'off' : ''}" style="--pc:${p.color}" data-id="${p.id}" onclick="this.classList.toggle('off')"><span class="ck2">${ic('check', 3.5)}</span>${esc(p.name)}<small>${esc(p.include_words.split(/[\n,،]+/).filter(Boolean).slice(0, 3).join('، '))}</small></span>`).join('')}</div>`
+    : `<p class="hint">${T("لا توجد ملفات رصد عامة بعد — يمكنك تحديد كلمات خاصة بهذا المصدر، أو سيُستقبل كل ما ينشره.")}</p>`}
+    <div class="cw" id="cwWrap" style="${hasCustom ? '' : 'display:none'}">
+      <label class="field f-inc" style="margin-top:14px"><span>${T("كلمات إضافية خاصة بهذا المصدر")}</span><textarea class="in" id="cwInc" style="min-height:64px;background:var(--card)" placeholder="${T("مثال: المحافظ، السلطة المحلية")}">${esc(s.custom_words || '')}</textarea></label>
+      <label class="field" style="margin:0"><span>${T("كلمات مستبعدة لهذا المصدر")}</span><textarea class="in" id="cwExc" style="min-height:50px;background:var(--card)" placeholder="${T("مثال: إعلان، رعاية")}">${esc(s.custom_exclude || '')}</textarea></label>
+    </div>
+    ${hasCustom ? '' : `<button class="addkw" type="button" onclick="this.remove();$('#cwWrap').style.display='';$('#cwInc').focus()">${ic('plus')} ${T("كلمات خاصة بهذا المصدر")}</button>`}
+  </div>`;
+}
+function kwValues() {
+  return {excluded_profiles: [...document.querySelectorAll('#kwBox .pchip.off')].map(c => +c.dataset.id),
+    custom_words: $('#cwInc')?.value.trim() || '', custom_exclude: $('#cwExc')?.value.trim() || ''};
+}
+function bindReceiveAll(id) { const c = $('#' + id); if (c) c.onchange = () => $('#kwBox').classList.toggle('dis', c.checked); }
+function kwSummary(s) {
+  if (s.receive_all) return `<div class="ksum">${ic('radar')} ${T("كل ما ينشره الحساب")}${(s.custom_exclude || '').trim() ? T(' · مع استبعاد كلمات') : ''}</div>`;
+  const ex = new Set(s.excluded_profiles || []);
+  const on = PROFILES.filter(p => p.active && !ex.has(p.id));
+  const parts = on.map(p => `<span><i style="background:${p.color}"></i> ${esc(p.name)}</span>`);
+  if ((s.custom_words || '').trim()) parts.push(`<span style="color:var(--a1)">+ ${T("كلمات خاصة")}</span>`);
+  if (!parts.length) return `<div class="ksum">${ic('radar')} ${T("يستقبل كل المنشورات")}</div>`;
+  return `<div class="ksum">${ic('tag')} ${parts.join(' ')}${ex.size ? ` <span>· ${ex.size} ${T("مستبعد")}</span>` : ''}</div>`;
+}
+
+/* ═════════ إضافة مصدر ═════════ */
+const SOCIAL = ['facebook', 'x', 'youtube', 'telegram', 'instagram', 'tiktok'];
+const PROFILE_URL = {facebook: u => 'https://www.facebook.com/' + u, x: u => 'https://x.com/' + u, youtube: u => 'https://www.youtube.com/@' + u,
+  telegram: u => 'https://t.me/' + u, instagram: u => 'https://www.instagram.com/' + u, tiktok: u => 'https://www.tiktok.com/@' + u};
+const isUser = v => /^@?[\w.\u0600-\u06FF-]{2,}$/.test(v) && !/\.(com|net|org|info|me|ye|sa|news|tv)(\/|$)/i.test(v);
+// يحوّل اسم المستخدم إلى رابط حسب المنصة المختارة
+function buildURL(v, plat) {
+  v = v.trim();
+  if (isUser(v) && SOCIAL.includes(plat)) return PROFILE_URL[plat](v.replace(/^@/, ''));
+  return v;
+}
+function detectP(u) {
+  u = u.toLowerCase();
+  if (/t\.me\/|telegram\.me\//.test(u)) return 'telegram';
+  if (/youtube\.com|youtu\.be/.test(u)) return 'youtube';
+  if (/facebook\.com|fb\.com|fb\.me/.test(u)) return 'facebook';
+  if (/twitter\.com|(^|\/\/|www\.)x\.com/.test(u)) return 'x';
+  if (/instagram\.com/.test(u)) return 'instagram';
+  if (/tiktok\.com/.test(u)) return 'tiktok';
+  if (/^gnews/.test(u)) return 'gnews';
+  if (isUser(u)) return '';
+  return u.length > 3 ? 'website' : '';
+}
+async function openAdd() {
+  [PROFILES] = await Promise.all([api('/api/profiles'), loadCats()]);
+  let mode = 'one', iv = +(SETTINGS.default_interval || 5);
+  openM('mAdd', `<h2>${T("إضافة مصدر")}<button class="iconbtn" onclick="closeM('mAdd')">${ic('x')}</button></h2>
+    <div class="seg" id="aMode" style="margin-bottom:14px"><button class="on" data-m="one">${T("مصدر واحد")}</button><button data-m="bulk">${T("عدة روابط")}</button></div>
+    <div id="aOne"><div class="urlbox"><input id="aUrl" placeholder="${T("رابط الموقع أو الحساب — أو اسم المستخدم")}" autocomplete="off" dir="auto"><span id="aPb">${ic('link')}</span></div>
+      <div class="plats" id="aPlats">${['website', 'facebook', 'x', 'youtube', 'telegram', 'instagram', 'tiktok', 'gnews'].map(p => `<div data-p="${p}" style="cursor:pointer">${pb(p)}${T(PL[p].n)}</div>`).join('')}</div>
+      <div id="aPrev" class="hint" style="margin-top:8px;direction:ltr;text-align:right;min-height:20px"></div>
+      <p class="hint" style="margin-top:6px">${T("الصق الرابط، أو اختر المنصة واكتب")} <b>${T("اسم المستخدم")}</b> ${T("فقط — يتعرّف مرقاب على الاسم والصورة، ويستقبل كل ما ينشره الحساب. ليوتيوب يقبل رابط القناة أو أي فيديو منها، ولبحث")} Google News ${T("اختر أيقونته.")}</p></div>
+    <div id="aBulk" style="display:none"><textarea class="in" id="aList" dir="ltr" style="min-height:170px" placeholder="${T("رابط في كل سطر")}&#10;${T("أو اسم مستخدم في كل سطر بعد اختيار المنصة")}"></textarea>
+      <div class="chips" id="aBulkP" style="margin-top:10px"><button class="chip on" data-bp="">${T("روابط")}</button>${SOCIAL.map(p => `<button class="chip" data-bp="${p}">${pb(p)} ${T(PL[p].n)}</button>`).join('')}</div></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+      <label class="field"><span>${T("التصنيف")}</span><select class="in" id="aCat" style="width:100%">${CATS.map(c => `<option value="${esc(c.name)}">${esc(T(c.name))}</option>`).join('')}</select></label>
+      <label class="field"><span>${T("دورية الفحص")}</span><select class="in" id="aInt" style="width:100%">${[1, 5, 15, 30, 60].map(m => `<option value="${m}" ${m === iv ? 'selected' : ''}>${T("كل")} ${m < 60 ? m + T(' دقيقة') : T('ساعة')}</option>`).join('')}</select></label>
+    </div>
+    <label class="switch" style="border:0;padding-bottom:0"><span class="t"><b>${T("استقبال كل ما ينشره الحساب")}</b><small>${T("يُفعَّل تلقائيًا لحسابات المنصات — أوقفه لاستقبال المطابق للكلمات فقط")}</small></span><input type="checkbox" id="aAll"><i class="k"></i></label>
+    ${kwSection()}
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" onclick="closeM('mAdd')">${T("إلغاء")}</button><button class="btn pri" id="aGo">${ic('plus')} ${T("إضافة")}</button></div>`);
+  document.querySelectorAll('#aMode button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#aMode button').forEach(x => x.classList.toggle('on', x === b)); $('#aOne').style.display = mode === 'one' ? '' : 'none'; $('#aBulk').style.display = mode === 'bulk' ? '' : 'none'; });
+  let chosen = '', touchedAll = false, bulkP = '';
+  const refresh = () => {
+    const v = $('#aUrl').value.trim(), det = detectP(v), p = det && det !== 'website' ? det : (chosen || det);
+    $('#aPb').innerHTML = p ? pb(p) : ic('link');
+    document.querySelectorAll('#aPlats div').forEach(d => d.classList.toggle('hit', d.dataset.p === p));
+    const u = p === 'gnews' ? 'gnews:' : buildURL(v, p);
+    $('#aPrev').textContent = v && u !== v ? '→ ' + u : (isUser(v) && !SOCIAL.includes(p) ? T('اختر المنصة لهذا الحساب ↑') : '');
+    $('#aUrl').placeholder = SOCIAL.includes(chosen) ? T('اسم المستخدم في ') + T(PL[chosen].n) + T(' أو رابط الحساب') : T('رابط الموقع أو الحساب — أو اسم المستخدم');
+    if (!touchedAll) { $('#aAll').checked = SOCIAL.includes(p); $('#kwBox').classList.toggle('dis', $('#aAll').checked); }
+    return {p, u};
+  };
+  $('#aUrl').oninput = refresh;
+  document.querySelectorAll('#aPlats div').forEach(d => d.onclick = () => { chosen = chosen === d.dataset.p ? '' : d.dataset.p; if (chosen === 'gnews') $('#aUrl').value = 'gnews'; refresh(); $('#aUrl').focus(); });
+  document.querySelectorAll('#aBulkP .chip').forEach(c => c.onclick = () => { bulkP = c.dataset.bp; document.querySelectorAll('#aBulkP .chip').forEach(x => x.classList.toggle('on', x === c)); if (!touchedAll) { $('#aAll').checked = !!bulkP; $('#kwBox').classList.toggle('dis', !!bulkP); } });
+  $('#aUrl').onkeydown = e => { if (e.key === 'Enter') $('#aGo').click(); };
+  bindReceiveAll('aAll'); $('#aAll').addEventListener('change', () => touchedAll = true);
+  setTimeout(() => $('#aUrl').focus(), 60);
+  $('#aGo').onclick = async () => {
+    const common = {category: $('#aCat').value, interval: +$('#aInt').value, receive_all: $('#aAll').checked, ...kwValues()};
+    if (mode === 'one') {
+      if (!$('#aUrl').value.trim()) return $('#aUrl').focus();
+      const {p, u: url} = refresh();
+      if (isUser($('#aUrl').value.trim()) && !SOCIAL.includes(p) && p !== 'gnews') { toast(T('اختر المنصة لهذا الحساب أولًا')); return; }
+      const r = await api('/api/sources', {url, ...common});
+      if (r.error) return toast(r.error);
+      toast(r.result === 'duplicate' ? T('هذا المصدر مضاف مسبقًا') : r.result === 'restored' ? T('أُعيد المصدر من المحذوفات') : T('تمت الإضافة — جارٍ التعرف على المصدر…'));
+    } else {
+      const urls = $('#aList').value.split(/\s+/).filter(Boolean).map(v => buildURL(v, bulkP)); if (!urls.length) return;
+      const r = await api('/api/sources/bulk', {urls, ...common});
+      toast(`${T("أُضيف")} ${r.added} · ${T("مكرر")} ${r.duplicate} · ${T("فشل")} ${r.failed}`);
+    }
+    closeM('mAdd'); VIEW === 'sources' ? viewSources() : go('sources');
+  };
+}
+
+/* ═════════ الكلمات المفتاحية ═════════ */
+async function viewProfiles() {
+  PROFILES = await api('/api/profiles');
+  const MODES = {any:T('أي كلمة'), all:T('كل الكلمات'), phrase:T('مطابقة حرفية')};
+  $('#main').innerHTML = `<div class="page">
+  <div class="head"><div><h1>${T("الكلمات المفتاحية")}</h1><p>${T("أنشئ ملف رصد لكل قضية تتابعها — تظهر المواد المطابقة تلقائيًا")}</p></div>
+    <div class="row"><button class="btn ghost" onclick="rescan()">${ic('refresh')} ${T("إعادة مطابقة الأرشيف")}</button><button class="btn pri" onclick="editProfile()">${ic('plus')} ${T("ملف رصد جديد")}</button></div></div>
+  ${PROFILES.length ? `<div class="pgrid">${PROFILES.map(p => `<div class="card pcard" style="opacity:${p.active ? 1 : .55}"><i class="stripe" style="background:${p.color}"></i>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><b style="font-size:16px">${esc(p.name)}</b><span class="hint">${MODES[p.mode] || ''}${p.active ? '' : T(' · متوقف')}</span></div>
+      <div>${p.include_words.split(/[\n,،]+/).filter(w => w.trim()).map(w => `<span class="kw">${esc(w.trim())}</span>`).join('')}</div>
+      ${p.exclude_words.trim() ? `<div style="margin-top:8px">${p.exclude_words.split(/[\n,،]+/).filter(w => w.trim()).map(w => `<span class="kw x">− ${esc(w.trim())}</span>`).join('')}</div>` : ''}
+      <div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><button class="btn sm ghost" onclick="ST.f={...ST.f,profile:'${p.id}'};go('live')">${ic('eye')} ${T("المواد")}</button><span style="flex:1"></span><button class="iconbtn" onclick="editProfile(${p.id})">${ic('edit')}</button></div>
+    </div>`).join('')}</div>` : `<div class="card">${empty('tag', T('لا توجد ملفات رصد بعد'), T('بدون كلمات مفتاحية يستقبل مرقاب كل منشورات المصادر'), `<button class="btn pri" onclick="editProfile()">${ic('plus')} ${T("أنشئ أول ملف رصد")}</button>`)}</div>`}</div>`;
+}
+function editProfile(id) {
+  const p = PROFILES.find(x => x.id === id) || {name:'', include_words:'', exclude_words:'', mode:'any', color:COLORS[PROFILES.length % COLORS.length], active:1};
+  let color = p.color;
+  openM('mBox', `<h2>${id ? T('تعديل ملف الرصد') : T('ملف رصد جديد')}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    <label class="field"><span>${T("اسم الملف")}</span><input class="in" id="pName" style="width:100%" value="${esc(p.name)}" placeholder="${T("مثال: محافظة عدن")}"></label>
+    <label class="field"><span>${T("الكلمات (افصل بفاصلة أو سطر)")}</span><textarea class="in" id="pInc" placeholder="${T("عدن، العاصمة عدن، ميناء عدن،")} #${T("عدن")}">${esc(p.include_words)}</textarea></label>
+    <label class="field"><span>${T("كلمات مستبعدة")}</span><textarea class="in" id="pExc" style="min-height:60px" placeholder="${T("إعلانات عقارية، وظائف")}">${esc(p.exclude_words)}</textarea></label>
+    <div class="field"><span>${T("طريقة المطابقة")}</span><div class="seg" id="pMode">${[['any', T('أي كلمة')], ['all', T('كل الكلمات')], ['phrase', T('كلمة كاملة حرفيًا')]].map(([k, v]) => `<button data-v="${k}" class="${p.mode === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+      <p class="hint" style="margin-top:6px">${T("يتجاهل مرقاب الهمزات والتشكيل والتاء المربوطة والألف المقصورة تلقائيًا.")}</p></div>
+    <div class="field"><span>${T("اللون")}</span><div class="swatches" id="pCol">${COLORS.map(c => `<i style="background:${c}" data-c="${c}" class="${c === color ? 'on' : ''}"></i>`).join('')}</div></div>
+    <label class="switch"><span class="t"><b>${T("مفعّل")}</b></span><input type="checkbox" id="pAct" ${p.active ? 'checked' : ''}><i class="k"></i></label>
+    <div class="row" style="margin-top:16px">${id ? `<button class="btn ghost danger" id="pDel">${ic('trash')} ${T("حذف")}</button>` : ''}<span style="flex:1"></span><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button><button class="btn pri" id="pSave">${ic('check')} ${T("حفظ")}</button></div>`);
+  document.querySelectorAll('#pMode button').forEach(b => b.onclick = () => document.querySelectorAll('#pMode button').forEach(x => x.classList.toggle('on', x === b)));
+  document.querySelectorAll('#pCol i').forEach(i => i.onclick = () => { color = i.dataset.c; document.querySelectorAll('#pCol i').forEach(x => x.classList.toggle('on', x === i)); });
+  $('#pSave').onclick = async () => {
+    if (!$('#pName').value.trim()) return $('#pName').focus();
+    await api('/api/profiles', {id, name: $('#pName').value.trim(), include_words: $('#pInc').value, exclude_words: $('#pExc').value, mode: document.querySelector('#pMode .on').dataset.v, color, active: $('#pAct').checked});
+    closeM('mBox'); toast(T('تم الحفظ')); viewProfiles();
+  };
+  if (id) $('#pDel').onclick = async () => { if (!confirm(T('حذف ملف الرصد؟ لن تُحذف المواد.'))) return; await api(`/api/profiles/${id}/delete`, {}); closeM('mBox'); viewProfiles(); };
+}
+async function rescan() { toast(T('جارٍ إعادة المطابقة…')); const r = await api('/api/profiles/rescan', {}); toast(`${T("تمت مطابقة")} ${nf(r.rescanned)} ${T("مادة")}`); }
+
+/* ═════════ المحذوفات والسجل ═════════ */
+async function viewTrash() {
+  const list = await api('/api/sources?status=deleted');
+  $('#main').innerHTML = `<div class="page"><div class="head"><div><h1>${T("سلة المحذوفات")}</h1><p>${T("المصادر المحذوفة متوقفة، وموادها باقية في الأرشيف حتى تحذفها نهائيًا")}</p></div><button class="btn ghost" onclick="go('sources')">→ ${T("المصادر")}</button></div>
+  <div class="card" style="padding:8px">${list.length ? list.map(s => `<div class="catrow" style="padding:12px">${av(s.avatar, s.name, s.platform, 'sm')}<div class="nm">${esc(s.name)}<div class="hint">${s.item_count} ${T("مادة")} · ${T("حُذف")} ${ago(s.deleted_at)}</div></div>
+    <button class="btn sm" onclick="act([${s.id}],'restore')">${ic('refresh')} ${T("استعادة")}</button><button class="btn sm ghost danger" onclick="purge(${s.id})">${T("حذف نهائي")}</button></div>`).join('') : empty('trash', T('السلة فارغة'), '')}</div></div>`;
+}
+function purge(id) {
+  openM('mBox', `<h2>${T("حذف نهائي")}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2><p class="hint">${T("سيُزال المصدر نهائيًا ولا يمكن استعادته.")}</p>
+    <label class="switch"><span class="t"><b>${T("الاحتفاظ بمواده في الأرشيف")}</b><small>${T("موصى به")}</small></span><input type="checkbox" id="pgKeep" checked><i class="k"></i></label>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button><button class="btn" style="background:var(--red);color:#fff;border:0" id="pgGo">${T("حذف نهائي")}</button></div>`);
+  $('#pgGo').onclick = () => { closeM('mBox'); act([id], 'purge', {keep_items: $('#pgKeep').checked}); };
+}
+async function viewLog() {
+  const l = await api('/api/log');
+  $('#main').innerHTML = `<div class="page"><div class="head"><div><h1>${T("سجل الأحداث")}</h1><p>${T("من أضاف أو أوقف أو حذف أي مصدر ومتى")}</p></div><button class="btn ghost" onclick="go('sources')">→ ${T("المصادر")}</button></div>
+  <div class="card" style="padding:8px">${l.map(x => `<div class="catrow"><span class="hint" style="width:130px">${ago(x.ts)}</span><b style="width:120px">${esc(T(x.action))}</b><span class="nm">${esc(x.name || '')}</span><span class="hint">${esc(T(x.detail))}</span></div>`).join('') || empty('clock', T('لا يوجد'), '')}</div></div>`;
+}
+
+/* ═════════ الإعدادات ═════════ */
+let SET_SEC = 's-cats';
+function showSec(id) {
+  SET_SEC = id;
+  document.querySelectorAll('.sett .sec').forEach(s => s.style.display = s.id === id ? '' : 'none');
+  document.querySelectorAll('.snav .nav').forEach(b => b.classList.toggle('on', b.dataset.sec === id));
+  $('#main').scrollTop = 0;
+}
+async function viewSettings() {
+  const [st, bs] = await Promise.all([api('/api/settings'), api('/api/browser/status'), loadCats()]);
+  SETTINGS = st;
+  const sw = (k, on, t, d) => `<label class="switch"><span class="t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><input type="checkbox" id="${k}" ${on ? 'checked' : ''}><i class="k"></i></label>`;
+  $('#main').innerHTML = `<div class="page"><div class="head"><div><h1>${T("الإعدادات")}</h1><p>${T("خصّص مرقاب حسب طريقة عملك")}</p></div></div>
+  <div class="sett">
+    <div class="snav">${[['s-cats', 'tag', T('التصنيفات')], ['s-browser', 'lock', T('حسابات المنصات')], ['s-gen', 'gear', T('عام')], ['s-about', 'info', T('حول')]].map(([id, i, t]) => `<button class="nav" data-sec="${id}" onclick="showSec('${id}')">${ic(i)}<span>${t}</span></button>`).join('')}</div>
+    <div>
+      <div class="card sec" id="s-cats"><h2>${T("تصنيفات المصادر")}</h2><p>${T("نظّم مصادرك في مجموعات (حكومية، إخبارية، شخصيات…) لتسهيل الفرز والفلترة.")}</p>
+        <div id="catList"></div>
+        <div class="row" style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line)"><input class="in" id="newCat" placeholder="${T("اسم تصنيف جديد")}" style="flex:1"><button class="btn pri" onclick="addCat()">${ic('plus')} ${T("إضافة")}</button></div>
+      </div>
+      <div class="card sec" id="s-browser"><h2>${T('حسابات المنصات')}</h2>
+        <p>${T('لرصد فيسبوك وX وإنستغرام وتيك توك يلزم تسجيل الدخول مرة واحدة فقط، لأن هذه المنصات تخفي المنشورات عن غير المسجلين. لا تحتاج هذا القسم إذا كنت ترصد المواقع وتيليجرام ويوتيوب فقط.')}</p>
+        <div class="field"><span>${T('متصفح الرصد')}</span><div class="seg" id="stEng" style="flex-wrap:wrap">${[['auto', T('تلقائي (Chrome / Edge)')], ['chrome', 'Chrome'], ['edge', 'Edge'], ['firefox', 'Firefox'], ['embedded', T('المدمج (تجريبي)')]].map(([k, v]) => `<button data-v="${k}" class="${bs.engine === k ? 'on' : ''}" ${bs.engines && !bs.engines[k] ? `disabled title="${T('غير مثبت على الجهاز')}" style="opacity:.35;cursor:default"` : ''}>${v}</button>`).join('')}</div>
+          <p class="hint" style="margin-top:6px">${T('يعمل المتصفح المختار بملف مستقل عن ملفك الشخصي، ويبقى الدخول محفوظًا. «تلقائي» هو الخيار الموصى به.')}</p></div>
+        <div class="field"><span>${T('تسجيل الدخول')}</span><div class="row">
+          ${['facebook', 'x', 'instagram', 'tiktok'].map(p => `<button class="btn" onclick="brLogin('${p}')">${pb(p)} ${T(PL[p].n)}</button>`).join('')}
+          ${bs.mode === 'login' ? `<button class="btn pri" onclick="brDone()">${ic('check')} ${T('انتهيت من تسجيل الدخول')}</button>` : ''}</div>
+          <p class="hint" style="margin-top:6px">${bs.mode === 'login' ? T('سجّل الدخول في النافذة المفتوحة ثم اضغط «انتهيت».') : T('تُفتح نافذة تسجّل فيها حسابك مرة واحدة، ويُحفظ الدخول. يُفضّل حساب مخصص للرصد.')}</p></div>
+        <div class="hint">${T('الحالة:')} ${{off: T('في الانتظار (يعمل تلقائيًا عند الحاجة)'), running: T('يرصد الآن في الخلفية'), login: T('وضع تسجيل الدخول')}[bs.mode] || ''}${bs.current ? ' — <span dir="ltr">' + esc(bs.current) + '</span>' : ''}</div>
+        ${bs.error ? `<div class="err" style="margin-top:8px">${esc(T(bs.error))}</div>` : ''}
+        <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">${T('خيارات متقدمة')}</summary>
+          ${sw('stVis', st.browser_visible === '1', T('إظهار نافذة المتصفح أثناء الرصد'), T('فعّله إذا رفضت فيسبوك الوضع المخفي'))}
+          <input class="in" id="stPath" dir="ltr" style="width:100%;margin-top:8px" value="${esc(st.browser_path || '')}" placeholder="${T('مسار المتصفح — اتركه فارغًا للاكتشاف التلقائي')}">
+          <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm" id="stAdvSave">${ic('check')} ${T('حفظ')}</button></div></details>
+      </div>
+      <div class="card sec" id="s-gen"><h2>${T("عام")}</h2><p></p>
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <label class="field"><span>${T("دورية الفحص الافتراضية")}</span><select class="in" id="stInt" style="width:100%">${[1, 5, 15, 30, 60].map(m => `<option value="${m}" ${String(m) === st.default_interval ? 'selected' : ''}>${T("كل")} ${m < 60 ? m + T(' دقيقة') : T('ساعة')}</option>`).join('')}</select></label>
+          <label class="field"><span>${T("الاحتفاظ بالمواد غير المحفوظة")}</span><select class="in" id="stRet" style="width:100%">${[[7, T('أسبوع')], [30, T('شهر')], [60, T('شهرين')], [180, T('6 أشهر')], [365, T('سنة')], [0, T('دائمًا')]].map(([d, t]) => `<option value="${d}" ${String(d) === st.retention_days ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <label class="field"><span>${T("منطقة")} Google News</span><select class="in" id="stReg" style="width:100%">${[['YE', T('اليمن')], ['SA', T('السعودية')], ['AE', T('الإمارات')], ['EG', T('مصر')], ['OM', T('عُمان')], ['QA', T('قطر')], ['US', T('دولي')]].map(([k, v]) => `<option value="${k}" ${st.gnews_region === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        </div>
+        <div class="field"><span>${T('اللغة')} · Language</span><div class="seg" id="stLang"><button data-v="ar" class="${LANG === 'ar' ? 'on' : ''}">العربية</button><button data-v="en" class="${LANG === 'en' ? 'on' : ''}">English</button></div></div>
+        ${sw('stStart', st.startup === '1', T('التشغيل التلقائي عند تسجيل الدخول'), T('ليستمر الرصد دائمًا في الخلفية'))}
+        ${sw('stSound', st.sound !== '0', T('تنبيه صوتي'), T('عند رصد مواد جديدة'))}
+        ${sw('stTheme', st.theme === 'light', T('الوضع الفاتح'))}
+        ${sw('stLan', st.lan_access === '1', T('الفتح من أجهزة الشبكة المحلية'), T('لزملاء غرفة الأخبار على نفس الشبكة — يتطلب إعادة تشغيل البرنامج'))}
+        <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn pri" id="stSave">${ic('check')} ${T("حفظ الإعدادات")}</button></div>
+      </div>
+      <div class="card sec" id="s-about" style="overflow:hidden;position:relative">
+        <div class="row" style="gap:18px;align-items:center"><img src="/logo.png" width="76" height="76" style="border-radius:20px;box-shadow:0 14px 30px -10px rgba(37,99,235,.6)">
+          <div><h2 style="margin:0;font-size:22px">مِرْقاب <span style="color:var(--muted);font-weight:400">–</span> MERQAB</h2><div class="hint">${T("منصة الرصد الإعلامي الذكي")} · ${T("الإصدار")} <b id="verN"></b></div></div></div>
+        <p style="margin:18px 0 0;line-height:2;font-size:14.5px">${T("برنامج مخصص للصحفيين وغرف الأخبار والراصدين والباحثين.")}</p>
+        <p style="margin:6px 0 0;line-height:2;font-size:14.5px">${T("صمّم فكرته الصحفي")} <b>${T("أحمد شلبي")}</b> ${T("هديةً لجميع زملاء المهنة.")}</p>
+        <div class="hint" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">${T("مجلد البيانات:")} <span dir="ltr" id="verD"></span></div>
+      </div>
+    </div>
+  </div></div>`;
+  renderCats();
+  $('#newCat').onkeydown = e => { if (e.key === 'Enter') addCat(); };
+  document.querySelectorAll('#stLang button').forEach(b => b.onclick = async () => { SETTINGS.lang = b.dataset.v; await api('/api/settings', {lang: b.dataset.v}); setLang(b.dataset.v); viewSettings(); });
+  document.querySelectorAll('#stEng button:not([disabled])').forEach(b => b.onclick = async () => { await api('/api/settings', {monitor_browser: b.dataset.v}); toast(T('تم الحفظ')); SET_SEC = 's-browser'; viewSettings(); });
+  $('#stAdvSave').onclick = async () => { await api('/api/settings', {browser_visible: $('#stVis').checked ? '1' : '0', browser_path: $('#stPath').value.trim()}); toast(T('تم الحفظ')); };
+  showSec(SET_SEC);
+  clearTimeout(ST.setTimer); if (bs.mode !== 'off') ST.setTimer = setTimeout(() => VIEW === 'settings' && SET_SEC === 's-browser' && !document.querySelector('.modal.on') && viewSettings(), 5000);
+  $('#stStart').onchange = e => api('/api/settings', {startup: e.target.checked ? '1' : '0'});
+  $('#stTheme').onchange = e => { SETTINGS.theme = e.target.checked ? 'light' : 'dark'; applyTheme(); api('/api/settings', {theme: SETTINGS.theme}); };
+  $('#stSave').onclick = async () => {
+    await api('/api/settings', {default_interval: $('#stInt').value, retention_days: $('#stRet').value, gnews_region: $('#stReg').value,
+      sound: $('#stSound').checked ? '1' : '0', lan_access: $('#stLan').checked ? '1' : '0'});
+    SETTINGS = await api('/api/settings'); toast(T('تم الحفظ'));
+  };
+  api('/api/version').then(v => { $('#verN').textContent = v.version; $('#verD').textContent = v.data;
+    if (v.packaged && $('#stStart')) { const l = $('#stStart').closest('label'); l.querySelector('small').textContent = T('من إعدادات ويندوز ← التطبيقات ← بدء التشغيل ← مِرْقاب'); $('#stStart').disabled = true; l.style.opacity = '.75'; } });
+}
+function renderCats() {
+  $('#catList').innerHTML = CATS.map((c, i) => `<div class="catrow"><i class="dot" style="background:${c.color}"></i><span class="nm">${esc(T(c.name))}</span><span class="ct">${c.count} ${T("مصدر")}</span>
+    <button class="iconbtn" title="${T("تحريك لأعلى")}" onclick="moveCatOrder(${i},-1)" ${i ? '' : 'style="visibility:hidden"'}>↑</button>
+    <button class="iconbtn" title="${T("تعديل")}" onclick="editCat(${i})">${ic('edit')}</button><button class="iconbtn" title="${T("حذف")}" style="color:var(--red)" onclick="delCat(${i})">${ic('trash')}</button></div>`).join('') || T('<div class="hint">لا توجد تصنيفات</div>');
+}
+async function addCat() {
+  const n = $('#newCat').value.trim(); if (!n) return $('#newCat').focus();
+  const r = await api('/api/categories', {action: 'add', name: n, color: COLORS[CATS.length % COLORS.length]});
+  if (r.error) return toast(r.error);
+  CATS = r.categories; $('#newCat').value = ''; renderCats(); toast(T('أُضيف التصنيف'));
+}
+function editCat(i) {
+  const c = CATS[i]; let color = c.color;
+  openM('mBox', `<h2>${ic('tag')} ${T("تعديل التصنيف")}<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    <label class="field"><span>${T("الاسم")}</span><input class="in" id="cName" style="width:100%" value="${esc(c.name)}"></label>
+    <div class="field"><span>${T("اللون")}</span><div class="swatches" id="cCol">${COLORS.map(x => `<i style="background:${x}" data-c="${x}" class="${x === color ? 'on' : ''}"></i>`).join('')}</div></div>
+    <p class="hint">${T("تغيير الاسم يُطبَّق تلقائيًا على كل المصادر في هذا التصنيف")} (${c.count}).</p>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button><button class="btn pri" id="cSave">${ic('check')} ${T("حفظ")}</button></div>`);
+  document.querySelectorAll('#cCol i').forEach(x => x.onclick = () => { color = x.dataset.c; document.querySelectorAll('#cCol i').forEach(y => y.classList.toggle('on', y === x)); });
+  $('#cSave').onclick = async () => {
+    const r = await api('/api/categories', {action: 'edit', name: c.name, new_name: $('#cName').value.trim(), color});
+    if (r.error) return toast(r.error);
+    CATS = r.categories; closeM('mBox'); renderCats(); toast(T('تم التعديل'));
+  };
+}
+function delCat(i) {
+  const c = CATS[i], others = CATS.filter((_, j) => j !== i);
+  if (!c.count) { if (confirm(`${T("حذف التصنيف")} «${c.name}»؟`)) api('/api/categories', {action: 'delete', name: c.name}).then(r => { CATS = r.categories; renderCats(); }); return; }
+  openM('mBox', `<h2>${T("حذف")} «${esc(c.name)}»<button class="iconbtn" onclick="closeM('mBox')">${ic('x')}</button></h2>
+    <p class="hint" style="margin-bottom:12px">${T("يحتوي")} ${c.count} ${T("مصدر. انقلها إلى:")}</p>
+    <select class="in" id="cMove" style="width:100%">${others.map(o => `<option value="${esc(o.name)}">${esc(T(o.name))}</option>`).join('')}<option value="">${T("بدون تصنيف")}</option></select>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" onclick="closeM('mBox')">${T("إلغاء")}</button><button class="btn" style="background:var(--red);color:#fff;border:0" id="cDel">${T("حذف ونقل")}</button></div>`);
+  $('#cDel').onclick = async () => { const r = await api('/api/categories', {action: 'delete', name: c.name, move_to: $('#cMove').value}); CATS = r.categories; closeM('mBox'); renderCats(); toast(T('حُذف التصنيف')); };
+}
+async function moveCatOrder(i, d) {
+  const o = CATS.map(c => c.name); [o[i], o[i + d]] = [o[i + d], o[i]];
+  const r = await api('/api/categories', {action: 'reorder', order: o}); CATS = r.categories; renderCats();
+}
+async function brLogin(p) {
+  toast(T('جارٍ فتح نافذة تسجيل الدخول…'));
+  const r = await api('/api/browser/login', {sites: [p]});
+  if (r.error) return toast(T(r.error));
+  openM('mBox', `<div style="text-align:center;padding:8px 4px"><div style="display:flex;justify-content:center;margin-bottom:14px">${pb(p).replace('class="pb', 'style="width:56px;height:56px" class="pb')}</div>
+    <h2 style="justify-content:center">${T('سجّل الدخول في')} ${T(PL[p].n)}</h2>
+    <p class="hint">${T('فُتحت نافذة تسجيل الدخول. سجّل دخولك فيها مرة واحدة ثم اضغط «انتهيت» أو أغلق النافذة، وسيبدأ الرصد تلقائيًا. يُفضّل حساب مخصص للرصد.')}</p>
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn pri" onclick="closeM('mBox');brDone()">${ic('check')} ${T('انتهيت')}</button></div></div>`);
+}
+async function brDone() { await api('/api/browser/done', {}); toast(T('تم — سيبدأ الرصد في الخلفية')); if (VIEW === 'settings') { SET_SEC = 's-browser'; viewSettings(); } }
+
+/* ═════════ الرصد اللحظي ═════════ */
+function applyTheme() { document.body.classList.toggle('light', SETTINGS.theme === 'light'); }
+$('#themeBtn').onclick = async () => { SETTINGS.theme = SETTINGS.theme === 'light' ? 'dark' : 'light'; applyTheme(); await api('/api/settings', {theme: SETTINGS.theme}); if (VIEW === 'settings') $('#stTheme').checked = SETTINGS.theme === 'light'; };
+function beep() {
+  if (SETTINGS.sound === '0') return;
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(); [784, 1175].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * .13; o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .25); o.start(t); o.stop(t + .26); }); } catch (e) {}
+}
+async function refreshBadge() {
+  const s = await api('/api/stats');
+  const b = $('#unreadBadge'); b.style.display = s.unread ? '' : 'none'; b.textContent = s.unread > 999 ? '999+' : s.unread;
+  return s;
+}
+async function watch() {
+  for (;;) {
+    try {
+      const r = await api('/api/wait');
+      if (r.max_id > ST.maxId) {
+        const fresh = await api(`/api/items?since_id=${ST.maxId}&limit=20`);
+        ST.maxId = r.max_id; refreshBadge();
+        if (fresh.total) {
+          beep();
+          if (window.Notification && Notification.permission === 'granted' && document.hidden) { const it = fresh.items[0]; new Notification(`${T("مرقاب")} — ${fresh.total} ${T("مادة جديدة")}`, {body: `${it.source_name}: ${it.title}`}); }
+          if (VIEW === 'live') { const nb = $('#newBar'); if (nb) { nb.style.display = 'block'; nb.textContent = `↑ ${fresh.total} ${T("مادة جديدة")}`; } }
+          else if (VIEW === 'dash') viewDash();
+        }
+      }
+    } catch (e) { await new Promise(r => setTimeout(r, 5000)); }
+  }
+}
+async function toggleLang() { SETTINGS.lang = LANG === 'en' ? 'ar' : 'en'; await api('/api/settings', {lang: SETTINGS.lang}); setLang(SETTINGS.lang); go(VIEW); }
+(async () => { SETTINGS = await api('/api/settings'); setLang(SETTINGS.lang); applyTheme(); const s = await refreshBadge(); ST.maxId = s.max_id; go('dash'); watch(); })();
+</script>
+</body>
+</html>

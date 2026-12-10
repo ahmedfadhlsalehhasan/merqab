@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير الرصد الإعلامي — مِرْقاب</title>
+<style>
+:root{--c1:#1d4ed8;--c2:#0ea5e9;--ink:#0f172a;--sub:#475569;--muted:#94a3b8;--line:#e2e8f0;--soft:#f1f5f9}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:14mm 12mm 16mm}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.75;background:#fff}
+.wrap{max-width:900px;margin:0 auto}
+body.screen{background:#e5e9f0;padding:24px}
+body.screen .wrap{background:#fff;padding:14mm 12mm;box-shadow:0 10px 40px rgba(0,0,0,.15);border-radius:8px}
+/* الغلاف */
+.cover{position:relative;overflow:hidden;border-radius:16px;padding:22px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2))}
+.cover:after{content:"";position:absolute;inset-inline-end:-50px;top:-70px;width:230px;height:230px;border-radius:50%;border:34px solid rgba(255,255,255,.1)}
+.cover .top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.cover .top img{width:54px;height:54px;border-radius:14px;background:#fff;object-fit:contain}
+.cover .brand{font-size:9.5pt;opacity:.9}
+.cover .org{font-size:12pt;font-weight:700}
+.cover h1{font-size:22pt;line-height:1.35;margin:16px 0 6px;position:relative;z-index:1}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:9.5pt;opacity:.95;position:relative;z-index:1}
+.cover .meta b{font-weight:700}
+/* الملخص */
+h2{font-size:13pt;margin:22px 0 10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+h2:before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--c1),var(--c2))}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--soft)}
+.kpi b{display:block;font-size:19pt;line-height:1.3;color:var(--c1)}
+.kpi span{font-size:9pt;color:var(--sub)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;break-inside:avoid}
+.box h3{font-size:10.5pt;margin-bottom:8px}
+.hb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:9.5pt}
+.hb .l{width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{flex:1;height:8px;border-radius:5px;background:var(--soft);overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:5px}
+.hb .n{width:34px;text-align:end;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{background:var(--soft);color:var(--sub);font-weight:700;text-align:start;padding:6px 8px}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.pb{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;vertical-align:-3px}
+.pb svg{width:60%;height:60%}
+.kw{display:inline-block;font-size:8.5pt;font-weight:700;padding:1px 8px;border-radius:20px;background:#dbeafe;color:#1e40af;margin:2px 0 0 4px}
+.kw.imp{background:#fee2e2;color:#b91c1c}
+/* المواد */
+.group{margin-top:16px}
+.gh{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;background:var(--soft);font-weight:700;font-size:11pt;break-after:avoid}
+.gh small{margin-inline-start:auto;color:var(--sub);font-weight:600;font-size:9pt}
+.gh img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.item{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);break-inside:avoid}
+.item:last-child{border-bottom:0}
+.item .av{position:relative;width:34px;height:34px;flex:none}
+.item .av img,.item .av .ph{width:34px;height:34px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:800;border:1px solid var(--line)}
+.item .av .pb{position:absolute;bottom:-3px;inset-inline-end:-4px;width:15px;height:15px;border:2px solid #fff}
+.item .bd{flex:1;min-width:0}
+.item .hd{display:flex;gap:8px;align-items:center;font-size:9pt;color:var(--sub)}
+.item .hd b{color:var(--ink)}
+.item .hd .tm{margin-inline-start:auto;white-space:nowrap}
+.item h4{font-size:11pt;line-height:1.6;margin:2px 0}
+.item h4 a{color:var(--ink);text-decoration:none}
+.item p{color:var(--sub);font-size:9.5pt;white-space:pre-line}
+.item .ln{font-size:8pt;color:var(--c1);direction:ltr;text-align:start;word-break:break-all;margin-top:2px}
+.item .th{width:120px;height:80px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;background:var(--soft);font-size:8.5pt;font-weight:800;color:var(--sub)}
+.end{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:8.5pt;color:var(--muted);display:flex;justify-content:space-between}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="r"></div>
+<script>
+const P = new URLSearchParams(location.search);
+const LANG = P.get('lang') === 'en' ? 'en' : 'ar';
+if (LANG === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+if (P.get('screen') === '1') document.body.classList.add('screen');
+const THEMES = {blue: ['#1d4ed8', '#0ea5e9'], green: ['#047857', '#10b981'], maroon: ['#7f1d1d', '#be123c'], purple: ['#5b21b6', '#8b5cf6'], slate: ['#1e293b', '#475569'], gold: ['#92400e', '#d97706']};
+const th = THEMES[P.get('theme')] || THEMES.blue;
+document.documentElement.style.setProperty('--c1', th[0]); document.documentElement.style.setProperty('--c2', th[1]);
+if (P.get('orient') === 'landscape') { const s = document.createElement('style'); s.textContent = '@page{size:A4 landscape}'; document.head.appendChild(s); }
+const L = (ar, en) => LANG === 'en' ? en : ar;
+const LOC = LANG === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn';
+const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PL = {
+  website:['مواقع إخبارية','News websites','#0ea5a4','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'],
+  rss:['مواقع إخبارية','News websites','#0ea5a4','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'],
+  facebook:['فيسبوك','Facebook','#1877f2','<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.6 2.1 15.4 2 14.2 2 11.6 2 10 3.6 10 6.4v2.1H7.2V12H10v10h4V12h2.8l.5-3.5z"/></svg>'],
+  x:['منصة X','X','#000','<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.3l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg>'],
+  youtube:['يوتيوب','YouTube','#ff0033','<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.8v10.4L17.6 12z"/></svg>'],
+  telegram:['تيليجرام','Telegram','#229ed9','<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.7 3.6L2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.8-1.3z"/></svg>'],
+  gnews:['Google News','Google News','#4285f4','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h5M7 13h10"/></svg>'],
+  instagram:['إنستغرام','Instagram','#e1306c','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'],
+  tiktok:['تيك توك','TikTok','#111','<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.4a6 6 0 1 1-6-6v3.2a2.9 2.9 0 1 0 2.8 2.9V3z"/></svg>'],
+};
+const pl = p => PL[p] || PL.website;
+const pn = p => LANG === 'en' ? pl(p)[1] : pl(p)[0];
+const pb = p => `<span class="pb" style="background:${pl(p)[2]}">${pl(p)[3]}</span>`;
+const fmtD = (ts, o) => new Date(ts * 1000).toLocaleString(LOC, o);
+const dayKey = ts => { const d = new Date(ts * 1000); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+
+async function main() {
+  const q = new URLSearchParams();
+  ['q', 'platform', 'source', 'category', 'profile', 'saved', 'important', 'date', 'from', 'to', 'order', 'unread'].forEach(k => P.get(k) && q.set(k, P.get(k)));
+  q.set('report', '1'); q.set('limit', '5000');
+  const [data, profiles, ver] = await Promise.all([fetch('/api/items?' + q).then(r => r.json()), fetch('/api/profiles').then(r => r.json()), fetch('/api/version').then(r => r.json())]);
+  const all = data.items || [];
+  const max = +(P.get('max') || 100);
+  const items = all.slice(0, max);
+  const pmap = Object.fromEntries(profiles.map(p => [p.id, p]));
+
+  // الفترة
+  let period = '';
+  const DL = {today: L('اليوم', 'Today'), yesterday: L('أمس', 'Yesterday'), week: L('آخر 7 أيام', 'Last 7 days'), month: L('آخر 30 يومًا', 'Last 30 days')};
+  if (P.get('from') || P.get('to')) period = (P.get('from') || '…') + ' → ' + (P.get('to') || '…');
+  else if (DL[P.get('date')]) period = DL[P.get('date')];
+  else if (/^\d{4}/.test(P.get('date') || '')) period = P.get('date');
+  else if (all.length) period = fmtD(all[all.length - 1].published, {day: 'numeric', month: 'short', year: 'numeric'}) + ' — ' + fmtD(all[0].published, {day: 'numeric', month: 'short', year: 'numeric'});
+  else period = L('كل الأوقات', 'All time');
+
+  const cnt = (arr, f) => { const m = {}; arr.forEach(x => { const k = f(x); if (k != null) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const bySrc = cnt(all, x => x.source_id);
+  const srcInfo = Object.fromEntries(all.map(x => [x.source_id, x]));
+  const byPlat = cnt(all, x => x.platform === 'rss' ? 'website' : x.platform);
+  const byKw = cnt(all.flatMap(x => (x.matched || '').split('، ').filter(Boolean)), x => x);
+  const byProf = cnt(all.flatMap(x => x.profile_ids || []), x => x);
+  const byDay = cnt(all, x => dayKey(x.published)).sort((a, b) => { const p = s => s.split('-').map(Number); const [y1, m1, d1] = p(a[0]), [y2, m2, d2] = p(b[0]); return new Date(y1, m1 - 1, d1) - new Date(y2, m2 - 1, d2); });
+  const imp = all.filter(x => x.important).length;
+  const bars = (rows, label, color, n = 8) => { const mx = Math.max(1, ...rows.map(r => r[1])); return rows.slice(0, n).map(r => `<div class="hb"><span class="l">${label(r[0])}</span><span class="t"><i style="width:${r[1] / mx * 100}%;background:${color(r[0])}"></i></span><span class="n">${r[1]}</span></div>`).join(''); };
+
+  let h = `<div class="cover"><div class="top">${P.get('logo') === '1' ? '<img src="/api/report/logo?' + Date.now() + '" onerror="this.src=\'/logo.png\'">' : '<img src="/logo.png">'}
+    <div><div class="org">${esc(P.get('org') || L('مِرْقاب – MERQAB', 'MERQAB – مِرْقاب'))}</div><div class="brand">${L('منصة الرصد الإعلامي الذكي', 'Smart media monitoring')}</div></div></div>
+    <h1>${esc(P.get('title') || L('تقرير الرصد الإعلامي', 'Media Monitoring Report'))}</h1>
+    <div class="meta"><span>${L('الفترة:', 'Period:')} <b>${esc(period)}</b></span><span>${L('تاريخ الإصدار:', 'Issued:')} <b>${new Date().toLocaleString(LOC, {day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</b></span>${P.get('by') ? `<span>${L('إعداد:', 'Prepared by:')} <b>${esc(P.get('by'))}</b></span>` : ''}</div></div>`;
+
+  if (P.get('sum') !== '0') {
+    h += `<div class="kpis"><div class="kpi"><b>${all.length}</b><span>${L('مادة مرصودة', 'monitored items')}</span></div><div class="kpi"><b>${bySrc.length}</b><span>${L('مصدر', 'sources')}</span></div>
+      <div class="kpi"><b>${byPlat.length}</b><span>${L('منصة', 'platforms')}</span></div><div class="kpi"><b>${imp}</b><span>${L('مادة مهمة', 'important items')}</span></div></div>`;
+    if (all.length) {
+      // منحنى الأيام
+      const W = 520, H = 150, pad = 22, mx = Math.max(1, ...byDay.map(d => d[1])), n = byDay.length;
+      const xs = i => n === 1 ? W / 2 : (LANG === 'en' ? pad + i * (W - 2 * pad) / (n - 1) : W - pad - i * (W - 2 * pad) / (n - 1));
+      const pts = byDay.map((d, i) => [xs(i), H - 26 - d[1] / mx * (H - 50)]);
+      const lab = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(LOC, {day: 'numeric', month: 'short'}); };
+      const step = Math.ceil(n / 10);
+      const chart = `<svg viewBox="0 0 ${W} ${H}" style="width:100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${th[0]}" stop-opacity=".3"/><stop offset="1" stop-color="${th[0]}" stop-opacity="0"/></linearGradient></defs>
+        ${n > 1 ? `<path d="M${pts.map(p => p.join(' ')).join(' L')} L${pts[n - 1][0]} ${H - 26} L${pts[0][0]} ${H - 26}Z" fill="url(#g)"/><path d="M${pts.map(p => p.join(' ')).join(' L')}" fill="none" stroke="${th[0]}" stroke-width="2.5"/>` : ''}
+        ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="${th[0]}" stroke-width="2"/>${i % step === 0 || i === n - 1 ? `<text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${byDay[i][1]}</text><text x="${p[0]}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#64748b">${lab(byDay[i][0])}</text>` : ''}`).join('')}</svg>`;
+      h += `<h2>${L('ملخص الرصد', 'Monitoring summary')}</h2><div class="two"><div class="box"><h3>${L('حجم التغطية حسب اليوم', 'Coverage by day')}</h3>${chart}</div>
+        <div class="box"><h3>${L('حسب المنصة', 'By platform')}</h3>${bars(byPlat, p => pb(p) + ' ' + pn(p), p => pl(p)[2])}</div></div>
+        <div class="two" style="margin-top:14px"><div class="box"><h3>${L('أكثر المصادر نشرًا', 'Most active sources')}</h3><table><tr><th>#</th><th>${L('المصدر', 'Source')}</th><th>${L('المنصة', 'Platform')}</th><th>${L('المواد', 'Items')}</th></tr>
+          ${bySrc.slice(0, 10).map((r, i) => `<tr><td><span class="num">${i + 1}</span></td><td><b>${esc(srcInfo[r[0]].source_name)}</b></td><td>${pb(srcInfo[r[0]].platform)} ${pn(srcInfo[r[0]].platform)}</td><td><b>${r[1]}</b></td></tr>`).join('')}</table></div>
+        <div class="box"><h3>${L('أبرز الكلمات المفتاحية', 'Top keywords')}</h3>${byKw.length ? bars(byKw, k => esc(k), () => th[0], 10) : `<div class="empty" style="padding:16px">${L('لا توجد كلمات مطابقة', 'No matched keywords')}</div>`}
+          ${byProf.length ? `<h3 style="margin-top:12px">${L('ملفات الرصد', 'Watch lists')}</h3>${bars(byProf.filter(r => pmap[r[0]]), id => esc(pmap[id].name), id => pmap[id].color || th[0])}` : ''}</div></div>`;
+    }
+  }
+
+  // المواد
+  const group = P.get('group') || 'day';
+  const showText = P.get('text') !== '0', showImg = P.get('img') === '1', showLink = P.get('links') !== '0';
+  const itemHtml = (it, i) => {
+    const kws = (it.matched || '').split('، ').filter(Boolean).map(k => `<span class="kw">#${esc(k)}</span>`).join('');
+    const c = pl(it.platform)[2];
+    return `<div class="item"><span class="av">${it.source_avatar ? `<img src="${esc(it.source_avatar)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',style:'background:${c}',textContent:'${esc((it.source_name || '?').charAt(0)).replace(/'/g, '')}'}))">` : `<span class="ph" style="background:${c}">${esc((it.source_name || '?').charAt(0))}</span>`}${pb(it.platform)}</span>
+      <div class="bd"><div class="hd"><span class="num">${i}</span><b>${esc(it.source_name)}</b><span>${pn(it.platform)}</span><span class="tm">${fmtD(it.published, {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</span></div>
+      <h4 dir="auto"><a href="${esc(it.link)}">${esc(it.title)}</a></h4>
+      ${showText && it.summary && it.summary.trim() !== it.title.trim() ? `<p dir="auto">${esc(it.summary.length > 700 ? it.summary.slice(0, 700) + '…' : it.summary)}</p>` : ''}
+      ${kws || it.important ? `<div>${it.important ? `<span class="kw imp">${L('مهم', 'Important')}</span>` : ''}${kws}</div>` : ''}
+      ${showLink && it.link ? `<div class="ln">${esc(it.link)}</div>` : ''}</div>
+      ${showImg && it.image ? `<img class="th" src="${esc(it.image)}" onerror="this.remove()">` : ''}</div>`;
+  };
+  h += `<h2>${L('المواد المرصودة', 'Monitored items')} <small style="color:var(--muted);font-weight:600;font-size:9.5pt">(${items.length}${all.length > items.length ? ' ' + L('من', 'of') + ' ' + all.length : ''})</small></h2>`;
+  if (!items.length) h += `<div class="empty">${L('لا توجد مواد في هذه الفترة', 'No items in this period')}</div>`;
+  else if (group === 'none') h += items.map((it, i) => itemHtml(it, i + 1)).join('');
+  else {
+    const keyOf = {
+      day: it => [dayKey(it.published), fmtD(it.published, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}), ''],
+      source: it => [it.source_id, esc(it.source_name), it.source_avatar ? `<img src="${esc(it.source_avatar)}" onerror="this.remove()">` : pb(it.platform)],
+      platform: it => { const p = it.platform === 'rss' ? 'website' : it.platform; return [p, pn(p), pb(p)]; },
+      category: it => [it.category || '-', esc(it.category || L('بدون تصنيف', 'Uncategorized')), ''],
+      profile: it => { const id = (it.profile_ids || [])[0]; const p = pmap[id]; return [id || 0, p ? esc(p.name) : L('أخرى', 'Other'), p ? `<span class="pb" style="background:${p.color}"></span>` : '']; },
+    }[group] || (it => ['', '', '']);
+    const groups = [], idx = {};
+    items.forEach(it => { const [k, t, ic] = keyOf(it); if (!(k in idx)) { idx[k] = groups.length; groups.push({t, ic, list: []}); } groups[idx[k]].list.push(it); });
+    let n = 0;
+    h += groups.map(g => `<div class="group"><div class="gh">${g.ic}<span>${g.t}</span><small>${g.list.length} ${L('مادة', 'items')}</small></div>${g.list.map(it => itemHtml(it, ++n)).join('')}</div>`).join('');
+  }
+  h += `<div class="end"><span>${L('أُعدّ هذا التقرير آليًا بواسطة مِرْقاب – MERQAB', 'Generated automatically by MERQAB – مِرْقاب')}</span><span>v${esc(ver.version)}</span></div>`;
+  document.getElementById('r').innerHTML = h;
+  // انتظار تحميل الصور (بحد أقصى 15 ثانية) ثم الإشارة بالجاهزية
+  const imgs = [...document.images].filter(i => !i.complete);
+  await Promise.race([Promise.all(imgs.map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', () => setTimeout(r, 50)); }))), new Promise(r => setTimeout(r, 15000))]);
+  document.querySelectorAll('img.th').forEach(i => { if (!i.naturalWidth) i.remove(); });
+  window.__ready = true;
+}
+main().catch(e => { document.getElementById('r').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; window.__ready = true; });
+</script>
+</body>
+</html>
