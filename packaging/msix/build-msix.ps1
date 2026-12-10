@@ -42,22 +42,27 @@ Copy-Item "$here\Assets\*.png" "$stage\Assets\"
 
 function XmlEsc([string] $s) { [Security.SecurityElement]::Escape($s) }
 $manifest = [IO.File]::ReadAllText("$here\AppxManifest.xml.in", [Text.Encoding]::UTF8)
-$manifest = $manifest.Replace("@IDENTITY_NAME@", (XmlEsc $IdentityName)).
-                      Replace("@PUBLISHER@", (XmlEsc $Publisher)).
-                      Replace("@PUBLISHER_DISPLAY_NAME@", (XmlEsc $PublisherDisplayName)).
-                      Replace("@DISPLAY_NAME@", (XmlEsc $DisplayName)).
-                      Replace("@VERSION4@", $version4)
+$manifest = $manifest.Replace("@IDENTITY_NAME@", (XmlEsc $IdentityName))
+$manifest = $manifest.Replace("@PUBLISHER@", (XmlEsc $Publisher))
+$manifest = $manifest.Replace("@PUBLISHER_DISPLAY_NAME@", (XmlEsc $PublisherDisplayName))
+$manifest = $manifest.Replace("@DISPLAY_NAME@", (XmlEsc $DisplayName))
+$manifest = $manifest.Replace("@VERSION4@", $version4)
 if ($manifest -match '@[A-Z0-9_]+@') { throw "Unreplaced placeholder in manifest: $($Matches[0])" }
 [IO.File]::WriteAllText("$stage\AppxManifest.xml", $manifest, (New-Object Text.UTF8Encoding $false))
 try { [void][xml]$manifest } catch { throw "AppxManifest is not valid XML: $_" }
 
 # resources.pri — يربط أحجام الأيقونات واللغتين بالحزمة
+$cfg = Join-Path ([IO.Path]::GetTempPath()) ("merqab-priconfig-" + [guid]::NewGuid() + ".xml")
 Push-Location $stage
-& $makepri createconfig /cf "$stage\priconfig.xml" /dq "ar_en-US" /pv 10.0.0 /o
+& $makepri createconfig /cf $cfg /dq "ar_en-US" /pv 10.0.0 /o
 if ($LASTEXITCODE) { throw "makepri createconfig failed" }
-& $makepri new /pr $stage /cf "$stage\priconfig.xml" /mn "$stage\AppxManifest.xml" /of "$stage\resources.pri" /o
+# حزمة واحدة فقط: نحذف تقسيم الموارد إلى حزم فرعية (يُستخدم مع bundles فقط)
+[xml]$pc = Get-Content $cfg -Raw
+$pk = $pc.SelectSingleNode("//packaging")
+if ($pk) { [void]$pk.ParentNode.RemoveChild($pk); $pc.Save($cfg) }
+& $makepri new /pr $stage /cf $cfg /mn "$stage\AppxManifest.xml" /of "$stage\resources.pri" /o
 if ($LASTEXITCODE) { throw "makepri new failed" }
-Remove-Item "$stage\priconfig.xml"
+Remove-Item $cfg
 Pop-Location
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
