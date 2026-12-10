@@ -1,0 +1,108 @@
+# يبني مِرْقاب ويختبره وينشر الإصدار تلقائيًا
+# Builds Merqab (exe + installer + Microsoft Store MSIX), tests the MSIX install, and publishes a GitHub release.
+#
+# - Every push / pull request: build + test only.
+# - Pushing a tag like v2.2.6: build + test + GitHub release with all files.
+#
+# Store identity (Partner Center → your app → Product identity) goes in
+# Settings → Secrets and variables → Actions → Variables:
+#   MSIX_IDENTITY_NAME, MSIX_PUBLISHER, MSIX_PUBLISHER_DISPLAY_NAME, MSIX_DISPLAY_NAME
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Version
+        id: ver
+        run: |
+          V="$(tr -d '[:space:]' < VERSION)"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "${GITHUB_REF#refs/tags/v}" != "$V" ]]; then
+            echo "::error::Tag ${GITHUB_REF#refs/tags/} does not match VERSION file ($V)"; exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Install resource tools (llvm-rc, llvm-cvtres)
+        run: sudo apt-get update && sudo apt-get install -y llvm
+
+      - name: Vet
+        run: |
+          go vet .
+          GOOS=windows CGO_ENABLED=0 go vet .
+
+      - name: Build exe and installer
+        run: bash build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            dist/Merqab.exe
+            dist/Merqab-Setup.exe
+
+  msix:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-build
+          path: dist
+
+      - name: Build and test MSIX
+        shell: pwsh
+        run: |
+          ./packaging/msix/build-msix.ps1 -Exe dist/Merqab.exe -Version "${{ needs.build.outputs.version }}" `
+            -IdentityName "${{ vars.MSIX_IDENTITY_NAME || 'AhmedShalabi.Merqab' }}" `
+            -Publisher "${{ vars.MSIX_PUBLISHER || 'CN=Ahmed Shalabi' }}" `
+            -PublisherDisplayName "${{ vars.MSIX_PUBLISHER_DISPLAY_NAME || 'Ahmed Shalabi' }}" `
+            -DisplayName "${{ vars.MSIX_DISPLAY_NAME || 'مِرْقاب – MERQAB' }}" `
+            -OutDir dist -Test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msix
+          path: dist/*.msix
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, msix]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.build.outputs.version }}
+        run: |
+          cd out
+          mv Merqab-Setup.exe "Merqab-Setup-$V.exe"
+          mv Merqab.exe "Merqab-Portable-$V.exe"
+          sha256sum *.exe *.msix > SHA256SUMS.txt
+          gh release create "v$V" *.exe *.msix SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --title "مِرْقاب – MERQAB $V" --notes-file ../packaging/RELEASE_NOTES.md
